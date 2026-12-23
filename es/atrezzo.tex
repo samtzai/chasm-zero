@@ -1,0 +1,446 @@
+% ============================================================================
+% Sima Cero — Atrezzo Imprimible (8 páginas A4)
+% Compilar: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex atrezzo.tex
+% ============================================================================
+\documentclass[10pt]{article}
+\usepackage[spanish,atrezzo]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Sima Cero — Atrezzo Imprimible (A4)},
+  pdfauthor={samtzai},
+  pdfsubject={Ayudas de mesa imprimibles · Sima Cero · Dublín 2088}
+}
+
+\newcommand{\seccionatrezzo}[2]{%
+  \noindent{\monofont\fontsize{7.5}{9}\selectfont\color{Cobre}\bfseries #1}\par\vspace{1pt}
+  {\displayfont\fontsize{19}{21}\selectfont\color{Tinta}\MakeUppercase{#2}}\par\vspace{2pt}
+  {\color{Cobre}\hrule height 1.2pt}\vspace{4mm}
+}
+
+\begin{document}
+
+% ============================================================================
+% PÁGINA 1 — PORTADA E ÍNDICE DEL DIRECTOR
+% ============================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Tinta] (current page.north west) rectangle ([yshift=-42mm]current page.north east);
+  \draw[Bidon,line width=2pt] ([yshift=-42mm]current page.north west) -- ([yshift=-42mm]current page.north east);
+  \node[anchor=west,text=Bidon,font=\monofont\fontsize{8}{10}\selectfont] at ([shift={(14mm,-13mm)}]current page.north west)
+    {SIMA CERO · DUBLÍN 2088 · PAQUETE DE MESA A4};
+  \node[anchor=west,text=Papel,font=\displayfont\fontsize{34}{36}\selectfont] at ([shift={(14mm,-26mm)}]current page.north west)
+    {ATREZZO IMPRIMIBLE};
+  \node[anchor=east,text=Regla,font=\monofont\fontsize{7.5}{9.5}\selectfont,align=right] at ([shift={(-14mm,-26mm)}]current page.north east)
+    {samtzai\\CC BY-NC-SA 4.0};
+\end{tikzpicture}
+\vspace*{34mm}
+
+\begin{cajareglas}{Cómo preparar estas ocho páginas}
+  Imprime este archivo en \textbf{A4 a una cara} (puedes usar papel normal o cartulina ligera de 160\,g para el Reloj de Firma Térmica y las fichas de Frío). Recorta por las líneas discontinuas antes de empezar la Sesión 1 y reparte cada pieza únicamente cuando llegue su escena.
+\end{cajareglas}
+
+\vspace{3mm}
+\begin{tabularx}{\linewidth}{@{}L{13mm} L{46mm} L{34mm} X@{}}
+  \toprule
+  \encabezadotabla Pág. & Pieza de atrezzo & Cuándo entregarla & Uso en la mesa \\
+  \midrule
+  \textbf{2} & Reloj de Firma Térmica + Fichas de Frío + Overclock & Inicio de Sesión 1 & Centro de la mesa durante las 3 sesiones. \\
+  \addlinespace[4pt]
+  \textbf{3} & Atrezzo 1 (Nota de Nora) y Atrezzo 2 (Terminal Redbrick) & Escenas 1.1 y 1.2A & Recorta la banda inferior del terminal; entrégala solo en 10+. \\
+  \addlinespace[4pt]
+  \textbf{4} & Atrezzo 3 (Tira de cierre S1 + 6 tiras de Overclock) & Escena 1.3 y Overclocks & Entrega la tira principal al cortar la Sesión 1. \\
+  \addlinespace[4pt]
+  \textbf{5} & Atrezzo 4 (Notificaciones de El Canon, 6 tarjetas) & Reloj 1–2, 3–4 y 5–6 & Haz sentir el avance del reloj térmico en sus bolsillos. \\
+  \addlinespace[4pt]
+  \textbf{6} & Atrezzo 5 (Mapa del Northside a Poolbeg) & Inicio de Sesión 1 & Mapa físico libre de spoilers para trazar la ruta nocturna. \\
+  \addlinespace[4pt]
+  \textbf{7} & Atrezzo 6 (Tarjetas de Debate Final, 3 finales) & Escena 3.2 (Poolbeg) & Colócalas sobre la mesa para el debate decisivo. \\
+  \addlinespace[4pt]
+  \textbf{8} & Atrezzo 7 (Ficha de Doolin-4 y registro de pista) & Inicio de Sesión 1 & Anotar utilidades, manías y pistas abiertas de la noche. \\
+  \bottomrule
+\end{tabularx}
+
+\vfill
+{\monofont\fontsize{7}{9}\selectfont\color{Gris}Repositorio oficial: github.com/samtzai/chasm-zero · Edición en español v1.0}
+
+% ============================================================================
+% PÁGINA 2 — RELOJ DE FIRMA TÉRMICA + FICHAS DE FRÍO + OVERCLOCK
+% ============================================================================
+\clearpage
+\seccionatrezzo{AYUDA DE MESA · RECORTAR ANTES DE EMPEZAR}{Reloj de Firma Térmica y Reserva de Frío}
+
+\begin{center}
+\begin{tikzpicture}
+  \def\R{5.1cm}
+  % Línea de corte exterior
+  \draw[Gris,dashed,line width=0.8pt] (0,0) circle (\R + 0.55cm);
+  % 6 segmentos
+  \foreach \i/\col/\lbl in {1/BidonClaro/PRESIÓN, 2/BidonClaro/PRESIÓN, 3/CobreClaro/CAZA, 4/CobreClaro/CAZA, 5/LluviaClaro/BARRIDO, 6/LluviaClaro/BARRIDO}{%
+    \pgfmathsetmacro{\aStart}{90 - (\i-1)*60}
+    \pgfmathsetmacro{\aEnd}{90 - \i*60}
+    \pgfmathsetmacro{\aMid}{90 - (\i-0.5)*60}
+    \fill[\col] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+    \draw[Tinta,line width=1.1pt] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+    \node[font=\displayfont\fontsize{28}{30}\selectfont,text=Tinta] at (\aMid:0.62*\R) {\i};
+    \node[font=\monofont\bfseries\fontsize{7.5}{9}\selectfont,text=CobreOsc] at (\aMid:0.84*\R) {\lbl};
+  }
+  \draw[Tinta,line width=2pt] (0,0) circle (\R);
+  \fill[Tinta] (0,0) circle (1.35cm);
+  \draw[Bidon,line width=1.5pt] (0,0) circle (1.22cm);
+  \node[align=center,text=Papel,font=\displayfont\fontsize{13}{14}\selectfont] at (0,0.12cm) {FIRMA\\TÉRMICA};
+  \node[align=center,text=Bidon,font=\monofont\fontsize{6.5}{7.5}\selectfont] at (0,-0.68cm) {0 – 6};
+\end{tikzpicture}
+\end{center}
+
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+  \textbf{\uifont\color{BidonOsc}1–2 · PRESIÓN BLANDA} &
+  \textbf{\uifont\color{CobreOsc}3–4 · CAZA TÉRMICA} &
+  \textbf{\uifont\color{LluviaOsc}5–6 · BARRIDO TOTAL} \\
+  {\fontsize{8}{10}\selectfont Avisos de alquiler y RRHH; miradas largas.} &
+  {\fontsize{8}{10}\selectfont Drones \emph{Sabueso}, Leap Card suspendidas.} &
+  {\fontsize{8}{10}\selectfont Cierre zonal; acoplamiento final \textbf{Difícil (−1)}.} \\
+\end{tabularx}
+
+\vspace{6mm}
+{\uifont\bfseries\fontsize{9}{11}\selectfont\color{LluviaOsc}FICHAS DE RESERVA DE FRÍO (4 PARA 3 PJS · 5 PARA 4 PJS) Y FICHA DE OVERCLOCK}\par\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}
+  % 6 fichas de Frío (2 filas x 3)
+  \foreach \idx in {0,...,5}{%
+    \pgfmathtruncatemacro{\col}{mod(\idx,3)}
+    \pgfmathtruncatemacro{\row}{int(\idx/3)}
+    \begin{scope}[shift={(\col*4.1cm, -\row*3.1cm)}]
+      \draw[Lluvia,dashed,line width=0.8pt] (0,0) circle (1.35cm);
+      \fill[LluviaClaro] (0,0) circle (1.22cm);
+      \draw[LluviaOsc,line width=1.4pt] (0,0) circle (1.22cm);
+      \node[font=\displayfont\fontsize{16}{18}\selectfont,text=LluviaOsc] at (0,0.22cm) {FRÍO};
+      \node[font=\monofont\fontsize{6.2}{7.5}\selectfont,text=Gris,align=center] at (0,-0.45cm) {−1 Firma Térmica\\o enfriar reloj};
+    \end{scope}
+  }
+  % Ficha de Overclock a la derecha
+  \begin{scope}[shift={(13.2cm, -1.55cm)}]
+    \draw[Cobre,dashed,line width=0.9pt] (-2.1,-2.2) rectangle (2.1,2.2);
+    \fill[BidonClaro] (-1.95,-2.05) rectangle (1.95,2.05);
+    \draw[Tinta,line width=1.5pt] (-1.95,-2.05) rectangle (1.95,2.05);
+    \node[font=\monofont\bfseries\fontsize{7}{8.5}\selectfont,text=CobreOsc] at (0,1.45) {1 / ESCENA · GRUPO};
+    \node[font=\displayfont\fontsize{19}{20}\selectfont,text=Tinta,align=center] at (0,0.35) {OVERCLOCK\\DOOLIN-4};
+    \node[font=\uifont\fontsize{7.5}{9.5}\selectfont,text=Tinta,align=center] at (0,-0.95) {Sube 1 escalón la tirada\\(\textbf{+1 Firma} + tira Tyvek)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% ============================================================================
+% PÁGINA 3 — ATREZZO 1 (NOTA DE NORA) Y ATREZZO 2 (TERMINAL REDBRICK)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 1 Y 2 · ACTO I (ESCENAS 1.1 Y 1.2A)}{Nota en Papel Tyvek y Terminal de Redbrick}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=BidonClaro,
+  colframe=BidonOsc,
+  borderline={1pt}{0pt}{BidonOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=12mm,right=12mm,top=9mm,bottom=9mm
+]
+  {\monofont\fontsize{7.5}{9}\selectfont\color{Gris}ATREZZO 1 · ESCENA 1.1 · PAPEL TYVEK PEGADO CON CINTA AL BIDÓN DE MÉDULA}\par\vspace{5mm}
+  {\itshape\fontsize{14}{20}\selectfont\color{Tinta}
+  No lo bajéis a Clare. No lo subáis a Marino.\\[3mm]
+  Los sensores ya saben dónde vivo. Mirad el eje.\\[3mm]
+  \hfill — N.}
+\end{tcolorbox}
+
+\vspace{8mm}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=Tinta,
+  colframe=Cobre,
+  boxrule=1.5pt,
+  arc=0pt,
+  left=8mm,right=8mm,top=7mm,bottom=7mm
+]
+  {\monofont\fontsize{9}{13}\selectfont\color{Papel}
+  ========================================================\\
+  REDBRICK\_TERM // LECTURA AIR-GAP (SIN RED) · MCNULTY −2\\
+  ========================================================\\[4pt]
+  \textcolor{Bidon}{> OBJETIVO 1: RASTREADOR\_EJE\_DCUCC}\\
+  \quad FIRMA\_ENVOLTURA : LOGIA\_CASINO\_PROTO\_V3\\
+  \quad RUTA\_ACCESO     : [BACKDOOR\_PERSONALIZADA]\\
+  \quad FILTRO\_ACÚSTICO : LENGUA\_MINORITARIA (EU-ES)\\
+  \quad MUESTRA\_REF     : 00:04s // LOCUCIÓN\_METEO\\[6pt]
+  \textcolor{Bidon}{> OBJETIVO 2: BIDÓN\_EXTERNO (ESCÁNER PASIVO)}\\
+  \quad ID\_ORIGEN       : MCNULTY\_SOTANO // 2048\\
+  \quad TIPO            : MOTOR\_DESTILACIÓN\_INVERSA\\
+  \quad ESTADO          : NÚCLEO\_FRÍO\_EN\_ESPERA\\
+  \quad \textcolor{CobreClaro}{{[}!{]} AVISO: ESPERA PLACA ANFITRIONA (CONECTOR: POOLBEG?)}\\
+  ========================================================}
+\end{tcolorbox}
+
+\vspace{4mm}
+{\monofont\fontsize{7.2}{9}\selectfont\color{Cobre}--- RECORTAR ESTA BANDA INFERIOR Y ENTREGAR SOLO SI OBTIENEN 10+ EN REDBRICK ---}\par\vspace{2mm}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=Tinta!92,
+  colframe=Bidon,
+  borderline={1pt}{0pt}{Bidon,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=5mm,bottom=5mm
+]
+  {\monofont\fontsize{9}{12.5}\selectfont\color{BidonClaro}
+  [BLOQUE EXTRA · SOLO EN ÉXITO PLENO 10+]\\
+  CACHÉ\_VERIF : casino\_marino / puerta\_norte\\
+  CLAVE       : «El papel no arde en aceite»}
+\end{tcolorbox}
+
+% ============================================================================
+% PÁGINA 4 — ATREZZO 3 (TIRAS TÉRMICAS DE DOOLIN-4)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 3 · CIERRE DE SESIÓN 1 Y OVERCLOCKS}{Tiras Térmicas de Doolin-4}
+
+\begin{cajatyvek}{TIRA PRINCIPAL — ENTREGAR AL CORTAR LA SESIÓN 1 (ESCENA 1.3 · 01:30)}
+\centering\vspace{3mm}
+{\monofont\fontsize{8}{10}\selectfont\color{Gris}[IMPRESIÓN NO SOLICITADA // 01:31:04 // PAPEL TYVEK TIBIO]}\\[4mm]
+{\monofont\bfseries\fontsize{13}{16}\selectfont Sé dónde está Nora. No me entreguéis a la luz.}\\[3mm]
+\end{cajatyvek}
+
+\vspace{5mm}
+{\uifont\bfseries\fontsize{9}{11}\selectfont\color{LluviaOsc}SEIS TIRAS RECORTABLES DE OVERCLOCK (ENTREGAR 1 AL AZAR CADA VEZ QUE PULSEN OVERCLOCK)}\par\vspace{3mm}
+
+\foreach \num/\txt in {
+  1/{[ERR-48] REGISTRO MEZCLADO CON CACHÉ 2048-11-19. PITIDO AGUDO EN IMPLANTES DURANTE 60 SEGUNDOS.},
+  2/{[TEMP ALTA] TINTA TÉRMICA A 62 °C. GUARDAD ESTA TIRA EN METAL O DEJARÁ RASTRO EN EL SIGUIENTE CRUCE.},
+  3/{[EUS-OUT] «EZ DAGO BIDE ERRAZIK, ERGELA.» DOOLIN-4 SE NIEGA A TRADUCIR LA ADVERTENCIA SECUNDARIA.},
+  4/{[ALERTA] APAGAD LOS FRONTALES. ALGO ESCUCHA POR LA TUBERÍA DE DESAGÜE. (¿FALSA ALARMA?)},
+  5/{[BAT-LOW] CAÍDA DE TENSIÓN DE 5 SEGUNDOS. TODOS LOS FRONTALES PARPADEAN EN LA OSCURIDAD.},
+  6/{[ECO NORA] «GRIFFITH NO ES SEGURO. EL AGUA FRÍA TAPA EL RUIDO. NO CONFIÉIS EN EL CASINO.»}
+}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=BidonClaro,
+    colframe=BidonOsc,
+    borderline={0.8pt}{0pt}{BidonOsc,dashed},
+    frame hidden,
+    arc=0pt,
+    left=6mm,right=6mm,top=3.5mm,bottom=3.5mm,
+    before skip=3.5mm,after skip=0pt
+  ]
+    {\monofont\fontsize{7}{8.5}\selectfont\color{CobreOsc}DOOLIN-4 // OVERCLOCK \#\num}\par\vspace{1.5pt}
+    {\monofont\fontsize{8.5}{11}\selectfont\color{Tinta}\txt}
+  \end{tcolorbox}
+}
+
+% ============================================================================
+% PÁGINA 5 — ATREZZO 4 (NOTIFICACIONES DE EL CANON)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 4 · DISPARADORES DEL RELOJ DE FIRMA TÉRMICA}{Notificaciones de El Canon}
+
+\begin{multicols}{2}
+  \begin{tcolorbox}[enhanced,colback=PapelOsc,colframe=Bidon,borderline={0.8pt}{0pt}{BidonOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{BidonOsc}[RELOJ 1–2 · CASA DE MARINO]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont AVISO DE ARRENDAMIENTO}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Detectado consumo térmico atípico en su distrito. Recuerde que mantener despejada la rejilla del salón garantiza su tarifa bonificada del próximo mes.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=PapelOsc,colframe=Bidon,borderline={0.8pt}{0pt}{BidonOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{BidonOsc}[RELOJ 1–2 · CIARA]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont SEGUROS NORTHSIDE}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Su póliza de vehículo colectivo (furgoneta DCUCC) figura en revisión urgente. El avalista externo solicita confirmación de entrega antes de las 06:00.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=CobreClaro,colframe=Cobre,borderline={0.8pt}{0pt}{CobreOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{CobreOsc}[RELOJ 3–4 · ENEKO / AMAIA]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont AUDITORÍA LINGÜÍSTICA MIE}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Su paquete de muestra acústica (ref. EU-ES-04) ha registrado una coincidencia activa en el corredor de Glasnevin. Permanezca disponible.}
+  \end{tcolorbox}
+
+  \columnbreak
+
+  \begin{tcolorbox}[enhanced,colback=CobreClaro,colframe=Cobre,borderline={0.8pt}{0pt}{CobreOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{CobreOsc}[RELOJ 3–4 · TODOS LOS PJS]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont TRANSPORT FOR IRELAND}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Su tarjeta \textbf{Leap Card} ha sido suspendida temporalmente por auditoría de seguridad zonal. Acuda al punto de verificación del MIE.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=LluviaClaro,colframe=Lluvia,borderline={0.8pt}{0pt}{LluviaOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{LluviaOsc}[RELOJ 3–4 · TUNDE / MATEUS]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont ALERTA DE RED LOCAL}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Dos unidades \emph{Sabueso} están barriendo tejados entre Parnell Street y Fairview. Toda carga por encima de 120\,W activará seguimiento.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=Tinta,colframe=Cobre,borderline={1pt}{0pt}{Bidon,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{Bidon}[RELOJ 5–6 · BARRIDO TOTAL]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{Papel}CIERRE DEL NORTHSIDE}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont\color{Papel!90} Orden de intervención directa en curso. Equipos de contención en ruta hacia Clontarf y Poolbeg. \textbf{La tirada final de acoplamiento pasa a Difícil (−1).}}
+  \end{tcolorbox}
+\end{multicols}
+
+% ============================================================================
+% PÁGINA 6 — ATREZZO 5 (MAPA A4 DEL NORTHSIDE A POOLBEG)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 5 · MAPA LIBRE DE SPOILERS PARA LA MESA}{Ruta del Northside a Poolbeg (Dublín, 2088)}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.18, every node/.style={font=\uifont\fontsize{8.5}{10.5}\selectfont}]
+  % Marco exterior
+  \draw[Tinta,line width=1.4pt] (0,0) rectangle (15.2,17.2);
+
+  % Agua Bahía de Dublín
+  \fill[LluviaClaro] (8.0,0) rectangle (15.2,17.2);
+  \node[font=\displayfont\fontsize{18}{20}\selectfont,text=Lluvia!65,rotate=-14] at (12.4,10.2) {BAHÍA DE DUBLÍN};
+  \node[font=\monofont\fontsize{7.5}{9}\selectfont,text=Lluvia!80] at (12.4,9.3) {MAR DE IRLANDA};
+
+  % Línea de costa y desembocadura del Liffey
+  \fill[Papel] (0,0) -- (8.0,0) -- (8.0,17.2) -- (0,17.2) -- cycle;
+  \draw[Lluvia,line width=2pt]
+    (8.6,17.2) .. controls (8.5,14.5) and (9.2,12.0) .. (8.7,9.5)
+    .. controls (8.2,7.2) and (8.6,5.5) .. (9.4,4.2) -- (14.4,4.2);
+
+  % Ría del Liffey (corte sur)
+  \fill[LluviaClaro] (0,5.2) .. controls (3.0,5.4) and (6.0,5.1) .. (9.4,5.4) -- (9.4,4.4)
+    .. controls (6.0,4.2) and (3.0,4.4) .. (0,4.3) -- cycle;
+  \draw[Lluvia,line width=1pt] (0,5.2) .. controls (3.0,5.4) and (6.0,5.1) .. (9.4,5.4);
+  \draw[Lluvia,line width=1pt] (0,4.3) .. controls (3.0,4.4) and (6.0,4.2) .. (9.4,4.4);
+  \node[font=\monofont\fontsize{7}{8}\selectfont,text=LluviaOsc] at (4.5,4.75) {RÍO LIFFEY · SILICON DOCKS};
+
+  % Espigón Great South Wall
+  \draw[Tinta,line width=3pt] (9.4,3.8) -- (14.4,3.8);
+  \node[font=\monofont\fontsize{7}{8}\selectfont,text=Tinta] at (12.2,3.3) {GREAT SOUTH WALL};
+
+  % Calles y corredores
+  \draw[Cobre,line width=2pt] (2.4,12.4) -- (7.6,12.4);
+  \node[font=\monofont\bfseries\fontsize{7}{8}\selectfont,text=CobreOsc,fill=Papel,inner sep=1.5pt] at (4.9,12.85) {GRIFFITH AVENUE (CORREDOR DE TILOS)};
+
+  \draw[Gris,line width=1pt,dashed] (3.2,15.3) -- (3.2,12.4) -- (7.2,11.2) -- (8.8,8.8);
+  \draw[BidonOsc,line width=1.1pt,dotted] (3.2,15.3) -- (1.8,8.2) -- (6.2,8.5) -- (8.8,8.8);
+  \draw[LluviaOsc,line width=1.6pt,-{Stealth}] (8.8,8.8) .. controls (10.8,7.4) and (11.5,5.8) .. (11.8,4.05);
+  \node[font=\monofont\fontsize{6.8}{8}\selectfont,text=LluviaOsc,rotate=-52] at (11.3,6.6) {CRUCE EN LANCHA / DART};
+
+  % Nodos principales
+  \node[circle,fill=Bidon,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (3.2,15.3) {};
+  \node[anchor=west,align=left,fill=Papel,inner sep=2pt] at (3.55,15.45) {\textbf{1. DCU · GLASNEVIN}\\Minor Hall (DCUCC) · McNulty (Redbrick)};
+
+  \node[circle,fill=Lluvia,draw=Tinta,line width=1.2pt,inner sep=3.2pt] at (4.9,12.4) {};
+  \node[anchor=north,align=center,fill=Papel,inner sep=2pt] at (4.9,12.1) {\textbf{MIE (El Canon)}\\Auditoria térmica};
+
+  \node[circle,fill=Cobre,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (7.4,11.4) {};
+  \node[anchor=north east,align=right,fill=Papel,inner sep=2pt] at (7.1,11.15) {\textbf{3. MARINO}\\Casa compartida\\+ Casino at Marino};
+
+  \node[circle,fill=Cobre,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (1.8,8.2) {};
+  \node[anchor=north west,align=left,fill=Papel,inner sep=2pt] at (0.5,7.8) {\textbf{2. PARNELL STREET}\\Aparcamiento · Batuque};
+
+  \node[circle,fill=LluviaOsc,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (8.8,8.8) {};
+  \node[anchor=west,align=left,fill=LluviaClaro,inner sep=2pt] at (9.15,8.8) {\textbf{4. CLONTARF ROAD}\\Estación DART};
+
+  \node[circle,fill=Tinta,draw=Bidon,line width=1.6pt,inner sep=4.2pt] at (11.8,4.05) {};
+  \node[anchor=north,align=center,fill=Papel,draw=Cobre,line width=0.8pt,inner sep=3pt] at (11.8,2.55)
+    {\textbf{5. POOLBEG · SIMA CERO}\\Chimeneas gemelas · Pozo norte (−35\,m)};
+
+  % Brújula
+  \draw[Tinta,line width=1.2pt,-{Stealth}] (13.8,14.8) -- (13.8,16.1);
+  \node[font=\displayfont\fontsize{13}{14}\selectfont] at (13.8,16.45) {N};
+
+  % Leyenda
+  \node[anchor=south west,fill=PapelOsc,draw=Tinta,line width=0.6pt,inner sep=5pt,align=left] at (0.5,0.5) {%
+    {\monofont\bfseries\fontsize{7}{8.5}\selectfont LEYENDA DE CAMPO}\\[2pt]
+    {\fontsize{7.5}{9.5}\selectfont --- Ruta principal norte-sur (DCUCC)}\\
+    {\fontsize{7.5}{9.5}\selectfont $\cdots$ Enlace callejero (Parnell / Los Pookas)}\\
+    {\fontsize{7.5}{9.5}\selectfont $\rightarrow$ Salto costero hacia Poolbeg}
+  };
+\end{tikzpicture}
+\end{center}
+
+% ============================================================================
+% PÁGINA 7 — ATREZZO 6 (TARJETAS DE DEBATE FINAL — LOS TRES FINALES)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 6 · ACTO III (ESCENA 3.2 · COTA −35 M)}{Tarjetas de Debate Final: El Destino de Médula}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=LluviaClaro,
+  colframe=LluviaOsc,
+  borderline={1pt}{0pt}{LluviaOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=6mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{LluviaOsc}OPCIÓN 1 · EL CANON (DECLAN BYRNE)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}JAULA CLIMATIZADA}\par\vspace{3mm}
+  \textbf{Qué prometen:} estabilidad inmediata. Hospitales operativos el lunes, nóminas pagadas, alquileres subsidiados, cancelación de vuestras deudas y evacuación médica para Nora.\\[2mm]
+  \textbf{Qué cuesta:} El Canon blinda sus pesos maestros y barre los últimos archivos independientes del Northside. Nadie volverá a leer un texto fuera de licencia.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=BidonClaro,
+  colframe=BidonOsc,
+  borderline={1pt}{0pt}{BidonOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=6mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{BidonOsc}OPCIÓN 2 · LA LOGIA DEL CASINO (MAIRÉAD KINSELLA)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}LA BÓVEDA}\par\vspace{3mm}
+  \textbf{Qué prometen:} salvar los textos originales y el motor de Médula lejos de las corporaciones, cancelar vuestro alquiler cognitivo y daros llave discreta al sótano del Casino.\\[2mm]
+  \textbf{Qué cuesta:} el saber queda encerrado bajo llave para una élite cerrada mientras la calle sigue pagando a El Canon y sufriendo El Diezmo.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=CobreClaro,
+  colframe=CobreOsc,
+  borderline={1pt}{0pt}{CobreOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=4mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{CobreOsc}OPCIÓN 3 · LOS POOKAS Y COMHAR (DUDU)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}VATIO COMÚN}\par\vspace{3mm}
+  \textbf{Qué prometen:} volcar Médula sobre los racks vecinales y sindicales de Irlanda, romper de golpe el monopolio cognitivo y devolver manuales, lenguas y memoria a la gente.\\[2mm]
+  \textbf{Qué cuesta:} represalia corporativa inmediata, un invierno de apagones, pleitos y caos logístico en media ciudad.
+\end{tcolorbox}
+
+% ============================================================================
+% PÁGINA 8 — ATREZZO 7 (FICHA DE MESA: DOOLIN-4 Y REGISTRO DE PISTAS)
+% ============================================================================
+\clearpage
+\seccionatrezzo{ATREZZO 7 · HOJA DE GRUPO (SESIONES 1 A 3)}{Ficha de Doolin-4 y Registro de la Noche}
+
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}1. PERSONALIZACIÓN DE DOOLIN-4 (1 UTILIDAD + 1 MANÍA POR JUGADOR)}\par\vspace{3mm}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabularx}{\linewidth}{|L{36mm}|X|X|}
+  \hline
+  \encabezadotabla Personaje & Utilidad técnica instalada & Manía de impresión (Tyvek) \\
+  \hline
+  Eneko / Amaia & & \\ \hline
+  Tunde Adeyemi & & \\ \hline
+  Ciara Ní Dhuibhir & & \\ \hline
+  Mateus Ferreira (opc.) & & \\ \hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{7mm}
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}2. PISTAS ABIERTAS DEL ACTO I (MARCAR AL COMPLETAR)}\par\vspace{3mm}
+\begin{itemize}[itemsep=5pt]
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{Sótano de McNulty (Redbrick):} lectura air-gap del rastreador y de Médula \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Clave Casino}
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{Aparcamiento de Parnell Street (Batuque):} ruta real de la furgoneta \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Portón Marino}
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{Casa compartida de Marino:} enfriar Médula, arcilla azul y audio de Nora \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Boceto rejilla}
+\end{itemize}
+
+\vspace{7mm}
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}3. NOTAS DE CAMPO, DEUDAS Y ACUERDOS DE LA CUADRILLA}\par\vspace{4mm}
+\foreach \n in {1,...,9}{\noindent{\color{Regla}\rule{\linewidth}{0.5pt}}\par\vspace{6.5mm}}
+
+\end{document}

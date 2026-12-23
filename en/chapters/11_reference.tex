@@ -1,0 +1,71 @@
+% ============================================================================
+% 11_reference.tex — GM quick-reference screen and Northside map
+% ============================================================================
+\chapter{Game Master Reference}
+
+This final spread gathers the schematic Northside-to-Poolbeg map, the NPC cheat sheet, Thermal Signature thresholds, and soundscape cues so you can run all three sessions without flipping back through the book.
+
+\section{Schematic map: Northside to Poolbeg}
+\begin{center}
+\begin{tikzpicture}[scale=0.82, every node/.style={font=\uifont\fontsize{7.2}{8.5}\selectfont}]
+  % Dublin Bay water
+  \fill[LluviaClaro] (6.8,-0.4) rectangle (13.6,8.2);
+  \node[font=\monofont\fontsize{6.5}{8}\selectfont,text=Lluvia,rotate=-12] at (10.6,4.7) {DUBLIN BAY};
+
+  % Approximate coastline
+  \draw[Lluvia,line width=1.4pt] (6.8,8.2) .. controls (7.0,6.2) and (7.6,4.8) .. (7.2,3.4)
+    .. controls (6.7,2.2) and (7.5,1.4) .. (8.6,1.2) -- (12.8,1.2);
+  % Great South Wall
+  \draw[Tinta,line width=2pt] (8.6,1.2) -- (12.8,1.2);
+  \node[font=\monofont\fontsize{5.5}{6.5}\selectfont,text=Gris] at (10.8,0.8) {Great South Wall};
+
+  % Main routes
+  \draw[Cobre,line width=1.1pt,dashed] (2.2,7.3) -- (2.2,5.3) -- (5.5,5.3) -- (7.4,3.8);
+  \draw[BidonOsc,line width=1.0pt,dotted] (2.2,7.3) -- (0.9,3.5) -- (4.8,3.6);
+  \draw[LluviaOsc,line width=1.2pt,-{Stealth}] (7.4,3.8) .. controls (8.8,3.1) and (9.5,2.2) .. (10.3,1.45);
+
+  % Nodes
+  \node[circle,fill=Bidon,draw=Tinta,inner sep=2.2pt] (dcu) at (2.2,7.3) {};
+  \node[anchor=west,align=left] at (2.45,7.45) {\textbf{1. DCU Glasnevin}\\Minor Hall · McNulty/Redbrick};
+
+  \node[circle,fill=Cobre,draw=Tinta,inner sep=2.2pt] (parnell) at (0.9,3.5) {};
+  \node[anchor=north west,align=left] at (0.1,3.25) {\textbf{2. Parnell St}\\Batuque (Pookas)};
+
+  \node[circle,fill=Lluvia,draw=Tinta,inner sep=2.2pt] (mie) at (3.7,5.3) {};
+  \node[anchor=south,align=center] at (3.7,5.55) {\textbf{Griffith Ave / MIE}\\(The Canon)};
+
+  \node[circle,fill=Cobre,draw=Tinta,inner sep=2.2pt] (marino) at (5.5,5.3) {};
+  \node[anchor=south,align=center] at (5.9,5.55) {\textbf{3. Marino}\\House + Casino};
+
+  \node[circle,fill=LluviaOsc,draw=Tinta,inner sep=2.2pt] (clontarf) at (7.4,3.8) {};
+  \node[anchor=east,align=right] at (7.15,3.8) {\textbf{4. Clontarf Rd}\\DART Station};
+
+  \node[circle,fill=Tinta,draw=Bidon,line width=1pt,inner sep=2.6pt] (poolbeg) at (10.3,1.45) {};
+  \node[anchor=south west,align=left] at (10.45,1.6) {\textbf{5. POOLBEG}\\Chasm Zero (−35\,m)};
+
+  % Compass
+  \draw[Tinta,line width=0.8pt,-{Stealth}] (12.6,6.8) -- (12.6,7.7);
+  \node[font=\monofont\bfseries\fontsize{6.5}{7}\selectfont] at (12.6,7.95) {N};
+\end{tikzpicture}
+\end{center}
+
+\section{NPC quick reference}
+\begin{tabularx}{\linewidth}{@{}L{27mm} L{25mm} X@{}}
+  \toprule
+  \encabezadotabla Name & Faction / Role & Tone \& signature line \\
+  \midrule
+  \textbf{Nora Gallagher} & DCUCC Captain & Dry, loyal, wounded. \emph{“You hauled the barrel down — you decide who turns the lights out.”} \\
+  \textbf{Declan Byrne} & The Canon (MIE) & Worn down, pragmatic. \emph{“If I fall Monday, northside hospitals lose triage.”} \\
+  \textbf{Mairéad Kinsella} & The Lodge (Casino) & Immaculate, icy. \emph{“We sacrifice one street cache a year to save memory.”} \\
+  \textbf{Dudu} & Pookas / Comhar & Fast, wired. \emph{“Four minutes before the ring's heat lights us up.”} \\
+  \textbf{Meera Nair} & Marino housemate & Practical, guarded. \emph{“Talking funny business? Do it in the bath with the tap running.”} \\
+  \bottomrule
+\end{tabularx}
+
+\section{Soundscape \& table safety}
+\begin{itemize}
+  \item \textbf{Act I:} steady rain on glass, low electrical transformer hum, and muffled industrial percussion on Parnell Street.
+  \item \textbf{Act II:} wind through wet trees, metallic rainwater echoing inside hollow stone at the Casino, and the slow clack of coastal rails at Clontarf.
+  \item \textbf{Act III:} Atlantic swell hammering concrete, damp cavern echo, and near-total silence during the final debate.
+  \item \textbf{Table safety:} \emph{Chasm Zero} touches on domestic surveillance, workplace debt, vertical claustrophobia, and no-win moral choices. Agree on a simple pause or rewind signal up front in case anyone wants to dial down the physical tension of the Poolbeg shaft.
+\end{itemize}

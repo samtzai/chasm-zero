@@ -1,0 +1,445 @@
+% ============================================================================
+% Chasm Zero — Printable Handouts (8 A4 pages)
+% Compile: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex handouts.tex
+% ============================================================================
+\documentclass[10pt]{article}
+\usepackage[english,handouts]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Chasm Zero — Printable Handouts (A4)},
+  pdfauthor={samtzai},
+  pdfsubject={Printable table handouts · Chasm Zero · 2088 Dublin}
+}
+
+\newcommand{\seccionatrezzo}[2]{%
+  \noindent{\monofont\fontsize{7.5}{9}\selectfont\color{Cobre}\bfseries #1}\par\vspace{1pt}
+  {\displayfont\fontsize{19}{21}\selectfont\color{Tinta}\MakeUppercase{#2}}\par\vspace{2pt}
+  {\color{Cobre}\hrule height 1.2pt}\vspace{4mm}
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1 — COVER & GM PREP INDEX
+% ============================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Tinta] (current page.north west) rectangle ([yshift=-42mm]current page.north east);
+  \draw[Bidon,line width=2pt] ([yshift=-42mm]current page.north west) -- ([yshift=-42mm]current page.north east);
+  \node[anchor=west,text=Bidon,font=\monofont\fontsize{8}{10}\selectfont] at ([shift={(14mm,-13mm)}]current page.north west)
+    {CHASM ZERO · DUBLIN 2088 · A4 TABLE KIT};
+  \node[anchor=west,text=Papel,font=\displayfont\fontsize{34}{36}\selectfont] at ([shift={(14mm,-26mm)}]current page.north west)
+    {PRINTABLE HANDOUTS};
+  \node[anchor=east,text=Regla,font=\monofont\fontsize{7.5}{9.5}\selectfont,align=right] at ([shift={(-14mm,-26mm)}]current page.north east)
+    {samtzai\\CC BY-NC-SA 4.0};
+\end{tikzpicture}
+\vspace*{34mm}
+
+\begin{cajareglas}{How to prep these eight pages}
+  Print this file \textbf{single-sided on A4} (regular paper works, or 160\,gsm light card for the Thermal Signature Clock and Cold tokens). Cut along the dashed lines before Session 1 and hand each piece over only when its scene arrives.
+\end{cajareglas}
+
+\vspace{3mm}
+\begin{tabularx}{\linewidth}{@{}L{13mm} L{46mm} L{34mm} X@{}}
+  \toprule
+  \encabezadotabla Page & Handout piece & When to deal & Table use \\
+  \midrule
+  \textbf{2} & Thermal Signature Clock + Cold \& Overclock tokens & Start of Session 1 & Centre of the table across all 3 sessions. \\
+  \addlinespace[4pt]
+  \textbf{3} & Handout 1 (Nora's Note) \& Handout 2 (Redbrick Terminal) & Scenes 1.1 \& 1.2A & Cut off the bottom terminal strip; hand it over only on 10+. \\
+  \addlinespace[4pt]
+  \textbf{4} & Handout 3 (Session 1 closer strip + 6 Overclock strips) & Scene 1.3 \& Overclocks & Deal the main strip when cutting Session 1. \\
+  \addlinespace[4pt]
+  \textbf{5} & Handout 4 (The Canon Notifications, 6 cards) & Clock 1–2, 3–4, 5–6 & Let the crew feel the thermal clock creeping into their pockets. \\
+  \addlinespace[4pt]
+  \textbf{6} & Handout 5 (Northside-to-Poolbeg Map) & Start of Session 1 & Spoiler-free physical map to trace the night's run. \\
+  \addlinespace[4pt]
+  \textbf{7} & Handout 6 (Ending Debate Cards, 3 endings) & Scene 3.2 (Poolbeg) & Lay them on the table for the final verdict. \\
+  \addlinespace[4pt]
+  \textbf{8} & Handout 7 (Doolin-4 Crew Sheet \& Lead Tracker) & Start of Session 1 & Track utilities, quirks, and open Act I leads. \\
+  \bottomrule
+\end{tabularx}
+
+\vfill
+{\monofont\fontsize{7}{9}\selectfont\color{Gris}Official repository: github.com/samtzai/chasm-zero · English edition v1.0}
+
+% ============================================================================
+% PAGE 2 — THERMAL SIGNATURE CLOCK + COLD & OVERCLOCK TOKENS
+% ============================================================================
+\clearpage
+\seccionatrezzo{TABLE AID · CUT OUT BEFORE PLAY}{Thermal Signature Clock \& Cold Pool}
+
+\begin{center}
+\begin{tikzpicture}
+  \def\R{5.1cm}
+  % Outer cut line
+  \draw[Gris,dashed,line width=0.8pt] (0,0) circle (\R + 0.55cm);
+  % 6 segments
+  \foreach \i/\col/\lbl in {1/BidonClaro/PRESSURE, 2/BidonClaro/PRESSURE, 3/CobreClaro/HUNT, 4/CobreClaro/HUNT, 5/LluviaClaro/SWEEP, 6/LluviaClaro/SWEEP}{%
+    \pgfmathsetmacro{\aStart}{90 - (\i-1)*60}
+    \pgfmathsetmacro{\aEnd}{90 - \i*60}
+    \pgfmathsetmacro{\aMid}{90 - (\i-0.5)*60}
+    \fill[\col] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+    \draw[Tinta,line width=1.1pt] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+    \node[font=\displayfont\fontsize{28}{30}\selectfont,text=Tinta] at (\aMid:0.62*\R) {\i};
+    \node[font=\monofont\bfseries\fontsize{7.2}{9}\selectfont,text=CobreOsc] at (\aMid:0.84*\R) {\lbl};
+  }
+  \draw[Tinta,line width=2pt] (0,0) circle (\R);
+  \fill[Tinta] (0,0) circle (1.35cm);
+  \draw[Bidon,line width=1.5pt] (0,0) circle (1.22cm);
+  \node[align=center,text=Papel,font=\displayfont\fontsize{12}{13}\selectfont] at (0,0.14cm) {THERMAL\\SIGNATURE};
+  \node[align=center,text=Bidon,font=\monofont\fontsize{6.5}{7.5}\selectfont] at (0,-0.68cm) {0 – 6};
+\end{tikzpicture}
+\end{center}
+
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+  \textbf{\uifont\color{BidonOsc}1–2 · SOFT PRESSURE} &
+  \textbf{\uifont\color{CobreOsc}3–4 · THERMAL HUNT} &
+  \textbf{\uifont\color{LluviaOsc}5–6 · FULL SWEEP} \\
+  {\fontsize{8}{10}\selectfont Tenancy \& HR notices; lingering looks.} &
+  {\fontsize{8}{10}\selectfont \emph{Hound} drones, Leap Cards suspended.} &
+  {\fontsize{8}{10}\selectfont Lockdown; final coupling roll \textbf{Hard (−1)}.} \\
+\end{tabularx}
+
+\vspace{6mm}
+{\uifont\bfseries\fontsize{9}{11}\selectfont\color{LluviaOsc}COLD POOL TOKENS (4 FOR 3 PCS · 5 FOR 4 PCS) \& OVERCLOCK TOKEN}\par\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}
+  % 6 Cold tokens (2 rows x 3)
+  \foreach \idx in {0,...,5}{%
+    \pgfmathtruncatemacro{\col}{mod(\idx,3)}
+    \pgfmathtruncatemacro{\row}{int(\idx/3)}
+    \begin{scope}[shift={(\col*4.1cm, -\row*3.1cm)}]
+      \draw[Lluvia,dashed,line width=0.8pt] (0,0) circle (1.35cm);
+      \fill[LluviaClaro] (0,0) circle (1.22cm);
+      \draw[LluviaOsc,line width=1.4pt] (0,0) circle (1.22cm);
+      \node[font=\displayfont\fontsize{16}{18}\selectfont,text=LluviaOsc] at (0,0.22cm) {COLD};
+      \node[font=\monofont\fontsize{6.2}{7.5}\selectfont,text=Gris,align=center] at (0,-0.45cm) {−1 Thermal Sig.\\or cool the clock};
+    \end{scope}
+  }
+  % Overclock token on the right
+  \begin{scope}[shift={(13.2cm, -1.55cm)}]
+    \draw[Cobre,dashed,line width=0.9pt] (-2.1,-2.2) rectangle (2.1,2.2);
+    \fill[BidonClaro] (-1.95,-2.05) rectangle (1.95,2.05);
+    \draw[Tinta,line width=1.5pt] (-1.95,-2.05) rectangle (1.95,2.05);
+    \node[font=\monofont\bfseries\fontsize{7}{8.5}\selectfont,text=CobreOsc] at (0,1.45) {1 / SCENE · CREW};
+    \node[font=\displayfont\fontsize{19}{20}\selectfont,text=Tinta,align=center] at (0,0.35) {OVERCLOCK\\DOOLIN-4};
+    \node[font=\uifont\fontsize{7.5}{9.5}\selectfont,text=Tinta,align=center] at (0,-0.95) {Bump roll up 1 tier\\(\textbf{+1 Thermal} + Tyvek strip)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% ============================================================================
+% PAGE 3 — HANDOUT 1 (NORA'S NOTE) & HANDOUT 2 (REDBRICK TERMINAL)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUTS 1 \& 2 · ACT I (SCENES 1.1 \& 1.2A)}{Tyvek Note \& Redbrick Terminal Printout}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=BidonClaro,
+  colframe=BidonOsc,
+  borderline={1pt}{0pt}{BidonOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=12mm,right=12mm,top=9mm,bottom=9mm
+]
+  {\monofont\fontsize{7.5}{9}\selectfont\color{Gris}HANDOUT 1 · SCENE 1.1 · TYVEK PAPER TAPED TO THE MARROW BARREL}\par\vspace{5mm}
+  {\itshape\fontsize{14}{20}\selectfont\color{Tinta}
+  Don't take it down to Clare. Don't bring it up to Marino.\\[3mm]
+  The sensors already know where I live. Check the axle.\\[3mm]
+  \hfill — N.}
+\end{tcolorbox}
+
+\vspace{8mm}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=Tinta,
+  colframe=Cobre,
+  boxrule=1.5pt,
+  arc=0pt,
+  left=8mm,right=8mm,top=7mm,bottom=7mm
+]
+  {\monofont\fontsize{9}{13}\selectfont\color{Papel}
+  ========================================================\\
+  REDBRICK\_TERM // AIR-GAP READOUT (OFFLINE) · MCNULTY −2\\
+  ========================================================\\[4pt]
+  \textcolor{Bidon}{> TARGET 1: TRACKER\_AXLE\_DCUCC}\\
+  \quad WRAPPER\_SIG     : CASINO\_LODGE\_PROTO\_V3\\
+  \quad ACCESS\_PATH     : [CUSTOM\_BACKDOOR]\\
+  \quad ACOUSTIC\_FILTER : MINORITY\_LANG (EU-ES)\\
+  \quad REF\_SAMPLE      : 00:04s // WEATHER\_VOICE\\[6pt]
+  \textcolor{Bidon}{> TARGET 2: EXT\_BARREL (PASSIVE SCAN)}\\
+  \quad ORIGIN\_ID       : MCNULTY\_BSMT // 2048\\
+  \quad TYPE            : REVERSE\_DISTILL\_ENGINE\\
+  \quad STATUS          : COLD\_CORE\_STANDBY\\
+  \quad \textcolor{CobreClaro}{{[}!{]} NOTICE: AWAITING HOST BOARD (CONNECTOR: POOLBEG?)}\\
+  ========================================================}
+\end{tcolorbox}
+
+\vspace{4mm}
+{\monofont\fontsize{7.2}{9}\selectfont\color{Cobre}--- CUT THIS BOTTOM STRIP OFF AND HAND OVER ONLY ON A 10+ AT REDBRICK ---}\par\vspace{2mm}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=Tinta!92,
+  colframe=Bidon,
+  borderline={1pt}{0pt}{Bidon,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=5mm,bottom=5mm
+]
+  {\monofont\fontsize{9}{12.5}\selectfont\color{BidonClaro}
+  [BONUS BLOCK · FULL SUCCESS 10+ ONLY]\\
+  VERIF\_CACHE : casino\_marino / north\_door\\
+  PASSWORD    : “Paper doesn't burn in oil.”}
+\end{tcolorbox}
+
+% ============================================================================
+% PAGE 4 — HANDOUT 3 (DOOLIN-4 THERMAL TYVEK STRIPS)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUT 3 · SESSION 1 CLOSER \& OVERCLOCKS}{Doolin-4 Thermal Tyvek Strips}
+
+\begin{cajatyvek}{MAIN STRIP — HAND OVER WHEN CUTTING SESSION 1 (SCENE 1.3 · 01:30)}
+\centering\vspace{3mm}
+{\monofont\fontsize{8}{10}\selectfont\color{Gris}[UNSOLICITED PRINT // 01:31:04 // WARM TYVEK PAPER]}\\[4mm]
+{\monofont\bfseries\fontsize{13}{16}\selectfont I know where Nora is. Don't give me to the light.}\\[3mm]
+\end{cajatyvek}
+
+\vspace{5mm}
+{\uifont\bfseries\fontsize{9}{11}\selectfont\color{LluviaOsc}SIX CUT-OUT OVERCLOCK STRIPS (DEAL 1 AT RANDOM WHENEVER THE CREW TRIGGERS OVERCLOCK)}\par\vspace{3mm}
+
+\foreach \num/\txt in {
+  1/{[ERR-48] LOG SPLICED WITH 2048-11-19 CACHE. HIGH-PITCHED RINGING IN IMPLANTS FOR 60 SECONDS.},
+  2/{[HIGH TEMP] THERMAL INK AT 62 °C. SEAL THIS STRIP IN METAL OR IT LEAVES A TRAIL AT THE NEXT CROSSING.},
+  3/{[EUS-OUT] “EZ DAGO BIDE ERRAZIK, ERGELA.” DOOLIN-4 REFUSES TO TRANSLATE THE SECONDARY WARNING.},
+  4/{[ALERT] KILL THE HEADTORCHES. SOMETHING IS LISTENING IN THE DRAINPIPE. (FALSE ALARM?)},
+  5/{[BAT-LOW] 5-SECOND VOLTAGE SAG. EVERY HEADTORCH FLICKERS IN THE DARK.},
+  6/{[NORA ECHO] “GRIFFITH IS BURNT. COLD WATER MASKS THE NOISE. DON'T TRUST THE CASINO.”}
+}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=BidonClaro,
+    colframe=BidonOsc,
+    borderline={0.8pt}{0pt}{BidonOsc,dashed},
+    frame hidden,
+    arc=0pt,
+    left=6mm,right=6mm,top=3.5mm,bottom=3.5mm,
+    before skip=3.5mm,after skip=0pt
+  ]
+    {\monofont\fontsize{7}{8.5}\selectfont\color{CobreOsc}DOOLIN-4 // OVERCLOCK \#\num}\par\vspace{1.5pt}
+    {\monofont\fontsize{8.5}{11}\selectfont\color{Tinta}\txt}
+  \end{tcolorbox}
+}
+
+% ============================================================================
+% PAGE 5 — HANDOUT 4 (THE CANON NOTIFICATION CARDS)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUT 4 · THERMAL SIGNATURE CLOCK TRIGGERS}{The Canon Notification Cards}
+
+\begin{multicols}{2}
+  \begin{tcolorbox}[enhanced,colback=PapelOsc,colframe=Bidon,borderline={0.8pt}{0pt}{BidonOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{BidonOsc}[CLOCK 1–2 · MARINO HOUSE SHARE]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont TENANCY NOTICE}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Irregular thermal draw logged in your district. Remember that keeping the sitting-room grille unobstructed secures next month's subsidised rent tier.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=PapelOsc,colframe=Bidon,borderline={0.8pt}{0pt}{BidonOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{BidonOsc}[CLOCK 1–2 · CIARA]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont NORTHSIDE ASSURANCE}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Your society vehicle policy (DCUCC van) is flagged for urgent review. The external guarantor requests delivery confirmation before 06:00.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=CobreClaro,colframe=Cobre,borderline={0.8pt}{0pt}{CobreOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{CobreOsc}[CLOCK 3–4 · ENEKO / AMAIA]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont MIE LINGUISTIC AUDIT}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Your acoustic sample pack (ref. EU-ES-04) has returned an active match along the Glasnevin corridor. Remain available for verification.}
+  \end{tcolorbox}
+
+  \columnbreak
+
+  \begin{tcolorbox}[enhanced,colback=CobreClaro,colframe=Cobre,borderline={0.8pt}{0pt}{CobreOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{CobreOsc}[CLOCK 3–4 · ALL PCS]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont TRANSPORT FOR IRELAND}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Your \textbf{Leap Card} has been temporarily suspended pending a zonal security audit. Report to the MIE verification desk.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=LluviaClaro,colframe=Lluvia,borderline={0.8pt}{0pt}{LluviaOsc,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{LluviaOsc}[CLOCK 3–4 · TUNDE / MATEUS]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont LOCAL GRID ALERT}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont Two \emph{Hound} units are sweeping rooftops between Parnell Street and Fairview. Any draw above 120\,W will trigger active tracking.}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[enhanced,colback=Tinta,colframe=Cobre,borderline={1pt}{0pt}{Bidon,dashed},frame hidden,arc=0pt,top=4mm,bottom=4mm]
+    {\monofont\bfseries\fontsize{7.5}{9}\selectfont\color{Bidon}[CLOCK 5–6 · FULL SWEEP]}\par\vspace{2mm}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{Papel}NORTHSIDE LOCKDOWN}\par\vspace{1.5mm}
+    {\fontsize{8.3}{11}\selectfont\color{Papel!90} Direct intervention order active. Containment teams en route to Clontarf and Poolbeg. \textbf{The final coupling roll becomes Hard (−1).}}
+  \end{tcolorbox}
+\end{multicols}
+
+% ============================================================================
+% PAGE 6 — HANDOUT 5 (A4 NORTHSIDE-TO-POOLBEG MAP)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUT 5 · SPOILER-FREE TABLE MAP}{Northside to Poolbeg Run (Dublin, 2088)}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.18, every node/.style={font=\uifont\fontsize{8.5}{10.5}\selectfont}]
+  % Outer border
+  \draw[Tinta,line width=1.4pt] (0,0) rectangle (15.2,17.2);
+
+  % Dublin Bay water
+  \fill[LluviaClaro] (8.0,0) rectangle (15.2,17.2);
+  \node[font=\displayfont\fontsize{18}{20}\selectfont,text=Lluvia!65,rotate=-14] at (12.4,10.2) {DUBLIN BAY};
+  \node[font=\monofont\fontsize{7.5}{9}\selectfont,text=Lluvia!80] at (12.4,9.3) {IRISH SEA};
+
+  % Coastline and Liffey mouth
+  \fill[Papel] (0,0) -- (8.0,0) -- (8.0,17.2) -- (0,17.2) -- cycle;
+  \draw[Lluvia,line width=2pt]
+    (8.6,17.2) .. controls (8.5,14.5) and (9.2,12.0) .. (8.7,9.5)
+    .. controls (8.2,7.2) and (8.6,5.5) .. (9.4,4.2) -- (14.4,4.2);
+
+  % River Liffey
+  \fill[LluviaClaro] (0,5.2) .. controls (3.0,5.4) and (6.0,5.1) .. (9.4,5.4) -- (9.4,4.4)
+    .. controls (6.0,4.2) and (3.0,4.4) .. (0,4.3) -- cycle;
+  \draw[Lluvia,line width=1pt] (0,5.2) .. controls (3.0,5.4) and (6.0,5.1) .. (9.4,5.4);
+  \draw[Lluvia,line width=1pt] (0,4.3) .. controls (3.0,4.4) and (6.0,4.2) .. (9.4,4.4);
+  \node[font=\monofont\fontsize{7}{8}\selectfont,text=LluviaOsc] at (4.5,4.75) {RIVER LIFFEY · SILICON DOCKS};
+
+  % Great South Wall
+  \draw[Tinta,line width=3pt] (9.4,3.8) -- (14.4,3.8);
+  \node[font=\monofont\fontsize{7}{8}\selectfont,text=Tinta] at (12.2,3.3) {GREAT SOUTH WALL};
+
+  % Streets & corridors
+  \draw[Cobre,line width=2pt] (2.4,12.4) -- (7.6,12.4);
+  \draw[Gris,line width=1pt,dashed] (3.2,15.3) -- (3.2,12.4) -- (7.2,11.2) -- (8.8,8.8);
+  \node[font=\monofont\bfseries\fontsize{7}{8}\selectfont,text=CobreOsc,fill=Papel,inner sep=2pt] at (5.3,12.85) {GRIFFITH AVENUE (LIME-TREE CORRIDOR)};
+  \draw[BidonOsc,line width=1.1pt,dotted] (3.2,15.3) -- (1.8,8.2) -- (6.2,8.5) -- (8.8,8.8);
+  \draw[LluviaOsc,line width=1.6pt,-{Stealth}] (8.8,8.8) .. controls (10.8,7.4) and (11.5,5.8) .. (11.8,4.05);
+  \node[font=\monofont\fontsize{6.8}{8}\selectfont,text=LluviaOsc,rotate=-52] at (11.3,6.6) {RIB CROSSING / DART};
+
+  % Main nodes
+  \node[circle,fill=Bidon,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (3.2,15.3) {};
+  \node[anchor=west,align=left,fill=Papel,inner sep=2pt] at (3.55,15.45) {\textbf{1. DCU · GLASNEVIN}\\Minor Hall (DCUCC) · McNulty (Redbrick)};
+
+  \node[circle,fill=Lluvia,draw=Tinta,line width=1.2pt,inner sep=3.2pt] at (4.9,12.4) {};
+  \node[anchor=north,align=center,fill=Papel,inner sep=2pt] at (4.9,12.1) {\textbf{MIE (The Canon)}\\Thermal audit};
+
+  \node[circle,fill=Cobre,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (7.4,11.4) {};
+  \node[anchor=north east,align=right,fill=Papel,inner sep=2pt] at (7.1,11.15) {\textbf{3. MARINO}\\House share\\+ Casino at Marino};
+
+  \node[circle,fill=Cobre,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (1.8,8.2) {};
+  \node[anchor=north west,align=left,fill=Papel,inner sep=2pt] at (0.5,7.8) {\textbf{2. PARNELL STREET}\\Car park · Batuque};
+
+  \node[circle,fill=LluviaOsc,draw=Tinta,line width=1.2pt,inner sep=3.5pt] at (8.8,8.8) {};
+  \node[anchor=west,align=left,fill=LluviaClaro,inner sep=2pt] at (9.15,8.8) {\textbf{4. CLONTARF ROAD}\\DART Station};
+
+  \node[circle,fill=Tinta,draw=Bidon,line width=1.6pt,inner sep=4.2pt] at (11.8,4.05) {};
+  \node[anchor=north,align=center,fill=Papel,draw=Cobre,line width=0.8pt,inner sep=3pt] at (11.8,2.55)
+    {\textbf{5. POOLBEG · CHASM ZERO}\\Twin chimneys · North shaft (−35\,m)};
+
+  % Compass
+  \draw[Tinta,line width=1.2pt,-{Stealth}] (13.8,14.8) -- (13.8,16.1);
+  \node[font=\displayfont\fontsize{13}{14}\selectfont] at (13.8,16.45) {N};
+
+  % Legend
+  \node[anchor=south west,fill=PapelOsc,draw=Tinta,line width=0.6pt,inner sep=5pt,align=left] at (0.5,0.5) {%
+    {\monofont\bfseries\fontsize{7}{8.5}\selectfont FIELD LEGEND}\\[2pt]
+    {\fontsize{7.5}{9.5}\selectfont --- Main north-south run (DCUCC)}\\
+    {\fontsize{7.5}{9.5}\selectfont $\cdots$ Street link (Parnell / The Pookas)}\\
+    {\fontsize{7.5}{9.5}\selectfont $\rightarrow$ Coastal crossing to Poolbeg}
+  };
+\end{tikzpicture}
+\end{center}
+
+% ============================================================================
+% PAGE 7 — HANDOUT 6 (ENDING DEBATE CARDS — THE THREE ENDINGS)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUT 6 · ACT III (SCENE 3.2 · DEPTH −35 M)}{Ending Debate Cards: The Fate of Marrow}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=LluviaClaro,
+  colframe=LluviaOsc,
+  borderline={1pt}{0pt}{LluviaOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=6mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{LluviaOsc}OPTION 1 · THE CANON (DECLAN BYRNE)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}CLIMATE-CONTROLLED CAGE}\par\vspace{3mm}
+  \textbf{What they promise:} immediate stability. Hospitals running Monday morning, payroll cleared, subsidised rents, wiped personal debts, and medevac extraction for Nora.\\[2mm]
+  \textbf{What it costs:} The Canon locks down its master weights and sweeps the last independent archives off the Northside. Nobody will read an unlicensed text again.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=BidonClaro,
+  colframe=BidonOsc,
+  borderline={1pt}{0pt}{BidonOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=6mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{BidonOsc}OPTION 2 · THE CASINO LODGE (MAIRÉAD KINSELLA)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}THE VAULT}\par\vspace{3mm}
+  \textbf{What they promise:} preserve the original texts and Marrow far from corporate hands, cancel your cognitive rent, and grant you quiet access to the Casino cellar.\\[2mm]
+  \textbf{What it costs:} knowledge stays locked behind railings for a closed elite while the street keeps paying The Canon and enduring The Tithe.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=CobreClaro,
+  colframe=CobreOsc,
+  borderline={1pt}{0pt}{CobreOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8mm,right=8mm,top=6mm,bottom=6mm,
+  before skip=4mm,after skip=6mm
+]
+  {\monofont\bfseries\fontsize{8}{10}\selectfont\color{CobreOsc}OPTION 3 · THE POOKAS \& COMHAR (DUDU)}\par\vspace{1.5mm}
+  {\displayfont\fontsize{20}{22}\selectfont\color{Tinta}COMMON WATT}\par\vspace{3mm}
+  \textbf{What they promise:} dump Marrow onto neighbourhood and union racks across Ireland, shatter the cognitive monopoly overnight, and hand manuals, languages, and memory back to the street.\\[2mm]
+  \textbf{What it costs:} swift corporate retaliation, a winter of blackouts, injunctions, and logistical chaos across half the city.
+\end{tcolorbox}
+
+% ============================================================================
+% PAGE 8 — HANDOUT 7 (CREW TRACKER: DOOLIN-4 & OPEN LEADS)
+% ============================================================================
+\clearpage
+\seccionatrezzo{HANDOUT 7 · CREW SHEET (SESSIONS 1 TO 3)}{Doolin-4 Customisation \& Night Tracker}
+
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}1. DOOLIN-4 CUSTOMISATION (1 UTILITY + 1 QUIRK PER PLAYER)}\par\vspace{3mm}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabularx}{\linewidth}{|L{36mm}|X|X|}
+  \hline
+  \encabezadotabla Character & Installed technical utility & Printing quirk (Tyvek) \\
+  \hline
+  Eneko / Amaia & & \\ \hline
+  Tunde Adeyemi & & \\ \hline
+  Ciara Ní Dhuibhir & & \\ \hline
+  Mateus Ferreira (opt.) & & \\ \hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{7mm}
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}2. OPEN ACT I LEADS (TICK WHEN COMPLETE)}\par\vspace{3mm}
+\begin{itemize}[itemsep=5pt]
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{McNulty Basement (Redbrick):} air-gap scan of tracker \& Marrow \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Casino Key}
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{Parnell Street Car Park (Batuque):} van's real route \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Marino Gate}
+  \item[{\tikz[baseline=-0.3ex]\draw[Tinta,line width=0.8pt] (0,0) rectangle (2.8mm,2.8mm);}] \textbf{Marino House Share:} chill Marrow, blue clay \& Nora's audio \hfill {\monofont\fontsize{7.5}{9}\selectfont [ ] Grille Sketch}
+\end{itemize}
+
+\vspace{7mm}
+{\uifont\bfseries\fontsize{9.5}{11}\selectfont\color{LluviaOsc}3. FIELD NOTES, DEBTS \& CREW DEALS}\par\vspace{4mm}
+\foreach \n in {1,...,9}{\noindent{\color{Regla}\rule{\linewidth}{0.5pt}}\par\vspace{6.5mm}}
+
+\end{document}

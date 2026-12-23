@@ -1,0 +1,138 @@
+% ============================================================================
+% 06_act1.tex — Act I: The Empty Van (Session 1)
+% ============================================================================
+\chapter{Act I: The Empty Van}
+
+{\monofont\fontsize{7.2}{9}\selectfont\color{Cobre}SESSION 1 · FRIDAY 19 NOVEMBER 2088 · 21:45–01:30 · 2.5 TO 3 HOURS}
+
+\vspace{3pt}
+\begin{cajadj}{Opening setup}
+  Before reading Scene 1.1 aloud, hand out character sheets (keeping Secrets hidden), place the \textbf{Thermal Signature Clock at 0} in the middle of the table, and deal the \textbf{Cold Pool} (4 tokens for 3 PCs; 5 for 4 PCs). Ask each player to note one utility and one quirk for \textbf{Doolin-4}.
+\end{cajadj}
+
+\escenacabezal{SCENE 1.1}{Return to the Minor Hall}{DCU · Glasnevin}{21:45}{35–45 min}
+
+\escenaimagen{escena_furgon.png}{Back yard of the Minor Hall (DCU), 21:45. DCUCC van in emergency limp-home mode.}
+
+\begin{leer}
+Quarter to ten on a November Friday, and rain lashes the high windows of the Minor Hall. Inside it smells of wet neoprene, dried limestone mud, and cold steel. Your yellow PVC drybags lie open across the floor while you check carabiners, headtorches, and static ropes for the supposed weekend trip to the Burren. In the corner, Doolin-4's waterproof barrel purrs quietly to itself.
+
+Outside in the DCU Sport yard, the floodlights on The Helix snap dead. A second later, the club's dented white van clips the metal barrier with its headlights off, skids across wet tarmac, and shudders to a halt three metres from the rear doors in emergency mode. White steam curls off the bonnet. The sliding door eases halfway open to reveal an empty driver's seat. Nora Gallagher isn't there.
+
+Over the roof of the McNulty Building, two white spotlights drift down through the mist. Hound drones.
+\end{leer}
+
+\subsection{What they find in the van}
+No roll needed — the moment they look into the cargo bay, three details jump out:
+\begin{itemize}
+  \item \textbf{The Marrow barrel:} a yellow waterproof barrel lined with damp copper mesh, faintly warm to the palm, its base smeared with \textbf{blue-grey marine clay} smelling of salt marsh. A sealed fibre connector hangs from the lid (if \textbf{Mateus} is at the table, he immediately recognises the exact part he was paid to drop at Poolbeg four days ago).
+  \item \textbf{Nora's note (Handout 1):} taped to the lid with electrical tape, scrawled by hand on waterproof Tyvek paper.
+  \item \textbf{The thermal tracker:} a matte-black box magnetised under the rear axle. Pulling it cleanly without tripping it is automatic for Tunde or Ciara; anyone else rolls \textbf{Wire}.
+\end{itemize}
+
+\begin{cajatyvek}{HANDOUT 1 — NORA'S NOTE (TYVEK PAPER, HURRIED HANDWRITING)}
+Don't take it down to Clare. Don't bring it up to Marino.\\
+The sensors already know where I live. Check the axle. — N.
+\end{cajatyvek}
+
+\subsection{Breaking the perimeter}
+They have ninety seconds before the drones sweep the yard. They can grab Doolin-4, Marrow, and their SRT harnesses for free. Slipping out towards Collins Avenue, Albert College Park, or straight across to the McNulty Building takes a crew or point-person roll on \textbf{Rope} (or \textbf{Street} if Ciara calls the shortcut):
+\begin{itemize}
+  \item \textbf{10+:} Clean getaway through the wet hedges (+0 Thermal Signature).
+  \item \textbf{7–9:} They get out, but the roller picks a cost (spend 1 Cold, mark +1 Thermal Signature, or leave a spare lighting drybag behind).
+  \item \textbf{6−:} A \emph{Hound} fires an \textbf{infrared dye tag} across one PC's jacket (+1 Thermal Signature; their stealth rolls are \emph{Hard} until they change clothes at the Marino house share).
+\end{itemize}
+
+\begin{cajadj}{Three open leads}
+  From here, the crew picks the order of their investigation: \textbf{1.2A} the Redbrick basement under McNulty (scan the tracker and Marrow), \textbf{1.2B} the \emph{Batuque} swarm on Parnell Street (trace the van's route), and \textbf{1.2C} the Marino house share (chill the barrel and inspect the seal). Completing \textbf{2 of 3} triggers the Act I closer; completing \textbf{all 3} earns clean access to the Casino in Act II.
+\end{cajadj}
+
+% ----------------------------------------------------------------------------
+\escenacabezal{SCENE 1.2A}{Technical lead: The McNulty basement}{DCU · Redbrick}{22:30–00:30}{35–40 min}
+
+\escenaimagen{escena_redbrick.png}{Clandestine Redbrick basement under the McNulty Building: air-gapped racks and mineral-oil baths.}
+
+\begin{leer}
+The ground floor of the McNulty Building glows with the sterile white of Canon-funded “safe alignment” labs. Two floors down, behind an unmarked inactive-archive door, the old Redbrick basement is a narrow corridor of lifted floor tiles, warm dust, and three air-gapped racks submerged in tanks of amber mineral oil. A single fluorescent tube flickers over a green-phosphor terminal.
+\end{leer}
+
+\subsection{Air-gap coupling}
+Tunde or Eneko/Amaia gets them through the door with an old swipe card or a clean bypass (automatic). Plugging in the axle tracker and running a passive scan on Marrow makes the barrel throw heat. Whoever works the terminal rolls \textbf{Wire}:
+\begin{itemize}
+  \item \textbf{10+:} Full terminal readout (Handout 2) \textbf{plus the cached password} for the Casino at Marino: \emph{“Paper doesn't burn in oil.”}
+  \item \textbf{7–9:} Full readout, but pick a cost (spend 1 Cold to chill the rack, mark +1 Thermal Signature for a mild trip upstairs, or fry a fibre patch cable).
+  \item \textbf{6−:} Power kickback (+1 Thermal Signature). A buzzer trips at reception, giving them thirty seconds to unplug and clear out — still carrying the core log block.
+\end{itemize}
+
+\begin{cajatyvek}{HANDOUT 2 — REDBRICK TERMINAL OUTPUT (AIR-GAPPED)}
+> TARGET 1: TRACKER\_AXLE\_DCUCC\\
+  WRAPPER\_SIG     : CASINO\_LODGE\_PROTO\_V3\\
+  ACCESS\_PATH     : [CUSTOM\_BACKDOOR]\\
+  ACOUSTIC\_FILTER : MINORITY\_LANG (EU-ES) // 00:04s WEATHER\_VOICE\\
+> TARGET 2: EXT\_BARREL (PASSIVE SCAN)\\
+  ORIGIN\_ID       : MCNULTY\_BSMT // 2048\\
+  TYPE            : REVERSE\_DISTILL\_ENGINE (COLD CORE)\\
+  {[}!{]} AWAITING HOST BOARD (FIBRE CONNECTOR: POOLBEG?)\\
+\textit{[10+ ONLY]} CACHE: casino\_marino/north\_door · KEY: “Paper doesn't burn in oil.”
+\end{cajatyvek}
+
+\subsection{Secrets detonating on screen}
+This scene lands squarely on two core PCs:
+\begin{itemize}
+  \item \textbf{Tunde} recognises \texttt{[CUSTOM\_BACKDOOR]} as the routing backdoor he coded a year ago for The Casino Lodge to pay his tuition fees.
+  \item \textbf{Eneko/Amaia} spots \texttt{WEATHER\_VOICE} (\texttt{EU-ES}) as the exact batch of Basque elders' recordings from home they sold a year ago to cover the deposit on the Marino house share.
+\end{itemize}
+Let both players decide whether to own up on the spot or try to bluff while the fluorescent tube buzzes overhead.
+
+% ----------------------------------------------------------------------------
+\escenacabezal{SCENE 1.2B}{Street lead: The Batuque swarm}{Parnell Street}{22:30–00:30}{30–35 min}
+
+\begin{leer}
+Level three of the derelict Parnell Street multi-storey smells of wet rubber, spices drifting up from the cafés below, and cold rain. Eight couriers wheel their cargo bikes into a tight ring and snap a yellow lead into every battery. The speakers throb with a low percussion pulse while a projector throws a green mask across wet concrete. Dudu, the Brazilian courier with his braid tucked under a helmet, eyes you up: “Four minutes before the ring's heat lights us up. What are you paying Batuque with?”
+\end{leer}
+
+\subsection{The deal and the drone sweep}
+Dudu accepts a firm promise of archive access if they make dawn, a pair of clean batteries, or a \textbf{Street} roll (with \emph{Specialty} for Mateus, or fictional leverage if Ciara offers future club van runs). While \emph{Batuque} cross-references street feeds, a \emph{Hound} drone drops past the outer ramp. The crew must kill headtorches, mask the barrel, and draw it off using \textbf{Rope} or \textbf{Street}:
+\begin{itemize}
+  \item \textbf{10+:} The drone drifts on. \emph{Batuque} finishes the full sweep: the white van never headed for Clare; at 20:10 it was rolling south from Marino past the MIE on Griffith Avenue, a black Lodge van boxed it in at Fairview, and Nora swerved towards Clontarf. \textbf{Bonus:} the black van rolled back through the side gate of the Casino at Marino at 21:00.
+  \item \textbf{7–9:} They get the main lead, paying the usual cost (1 Cold, +1 Thermal Signature, or Dudu keeps a piece of gear).
+  \item \textbf{6−:} The ring scatters under the drone's beam (+1 Thermal Signature). Couriers bolt down the ramps, but Dudu shouts the route (Griffith Ave → Fairview → Clontarf) before vanishing into the rain.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\escenacabezal{SCENE 1.2C}{Field lead: The Marino house share}{Marino}{22:30–00:30}{30–35 min}
+
+\begin{leer}
+You cut down towards Marino along Grace Park Road, hugging the dark stone walls of All Hallows. The radial streets fold into a maze of identical terraced houses gleaming in the rain. On your sitting-room ceiling, the metal grille blinks amber every two seconds. Meera, your housemate, peeks out in pyjamas holding a steaming mug of tea: “Landlord pushed a filter update to the sitting room yesterday. If you're talking funny business, do it in the bath with the cold tap running.”
+\end{leer}
+
+\subsection{Chilling the core and cracking the seal}
+Sinking Marrow's barrel into the bathtub under running cold water drowns the sitting-room grille and lets the crew:
+\begin{itemize}
+  \item Ditch any jacket marked with infrared dye (if someone missed in 1.1).
+  \item Spend \textbf{1 Cold} to erase \textbf{1 shaded segment} from the Thermal Signature Clock if they have already taken heat.
+\end{itemize}
+Out in the foil-lined back shed, inspecting Marrow's base and lid gasket takes a \textbf{Wire} or \textbf{Rope} roll:
+\begin{itemize}
+  \item \textbf{Guaranteed clue (any result):} the blue marine clay caked along the rim is unique to the \textbf{Poolbeg} cooling intake. Tucked inside the upper seal is an analogue micro-recorder holding four seconds of Nora's voice: \emph{“…if you're hearing this, I'm tagged. It's The Tithe… Marino sells us to The Canon to keep their vault safe. Going down the old shaft at…”}
+  \item \textbf{On 10+ (or if all 3 leads are done):} they also find a folded pencil sketch of the \textbf{north-side ventilation grille at the Casino at Marino}, marked as sensor-blind.
+  \item \textbf{On 6−:} Someone nicks a copper seal and the barrel vents a warm pulse (+1 Thermal Signature) before they clamp it shut.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\escenacabezal{SCENE 1.3}{Session 1 cliffhanger}{Northside}{01:30}{15–20 min}
+
+As they regroup after the second or third lead, the city reacts to the \textbf{Thermal Signature Clock} (deal the matching cards from \texttt{handouts.pdf}):
+\begin{itemize}
+  \item \textbf{Clock 0–2:} Polite tenancy notices for Marino, a vehicle-policy alert for Ciara, and routine compliance pings arrive.
+  \item \textbf{Clock 3–4:} Every \emph{Leap Card} in the crew is suspended for “zonal audit” and a \emph{Hound} spotlight sweeps the nearest junction.
+  \item \textbf{Clock 5–6:} A black van brakes hard at the end of the road; they get one sharp beat to slip towards the trees.
+\end{itemize}
+
+\begin{leer}
+Less than ten hours left until dawn. Then, inside the PVC drybag, Doolin-4's barrel gives a dry click. Nobody touched a cable. Its thermal printer wakes by itself and feeds out a narrow strip of Tyvek paper. When you tear it off, the ink is still faintly warm. Nine words:
+
+“I know where Nora is. Don't give me to the light.”
+
+Ahead, the black crowns of the Griffith Avenue lime trees sway in the wind. Cut Session 1 here.
+\end{leer}

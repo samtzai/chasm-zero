@@ -1,0 +1,466 @@
+% ============================================================================
+% chasm.sty — Sistema de diseño compartido para Sima Cero / Chasm Zero
+% Autor: samtzai · Licencia: CC BY-NC-SA 4.0 · Compilar con XeLaTeX
+% Opciones: [spanish] (defecto), [english], [jugadores]/[players],
+%           [impresion]/[print], [atrezzo]/[handouts]
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{chasm}[2026/12/23 v1.0 Shared design system for Sima Cero / Chasm Zero]
+
+\newif\ifchasmenglish  \chasmenglishfalse
+\newif\ifchasmplayers  \chasmplayersfalse
+\newif\ifchasmprint    \chasmprintfalse
+\newif\ifchasmhandouts \chasmhandoutsfalse
+
+\DeclareOption{spanish}{\chasmenglishfalse}
+\DeclareOption{english}{\chasmenglishtrue}
+\DeclareOption{jugadores}{\chasmplayerstrue}
+\DeclareOption{players}{\chasmplayerstrue}
+\DeclareOption{impresion}{\chasmprinttrue}
+\DeclareOption{print}{\chasmprinttrue}
+\DeclareOption{atrezzo}{\chasmhandoutstrue}
+\DeclareOption{handouts}{\chasmhandoutstrue}
+\ProcessOptions\relax
+
+% --- Idioma -----------------------------------------------------------------
+\RequirePackage{polyglossia}
+\ifchasmenglish
+  \setmainlanguage{english}
+\else
+  \setmainlanguage{spanish}
+\fi
+
+% --- Geometría --------------------------------------------------------------
+\ifchasmhandouts
+  \RequirePackage[a4paper,top=13mm,bottom=14mm,left=13mm,right=13mm,headsep=4mm,footskip=6mm]{geometry}
+\else
+  \RequirePackage[paperwidth=148mm,paperheight=210mm,inner=15mm,outer=13mm,top=16mm,bottom=17mm,headsep=5mm,footskip=7mm]{geometry}
+\fi
+
+% --- Tipografía (XeLaTeX) ---------------------------------------------------
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+\defaultfontfeatures{Ligatures=TeX}
+
+\setmainfont{IBM Plex Serif}[Scale=0.94]
+\setsansfont{Fira Sans}[Scale=0.90]
+\setmonofont{IBM Plex Mono}[Scale=0.84]
+\newfontfamily\displayfont{Barlow Condensed}[
+  UprightFont=* Bold,
+  BoldFont=* ExtraBold
+]
+\newcommand{\uifont}{\sffamily}
+\newcommand{\monofont}{\ttfamily}
+
+\linespread{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 0.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% --- Paleta documental Dublín 2088 ------------------------------------------
+\RequirePackage[table]{xcolor}
+\ifchasmprint
+  \definecolor{Papel}{HTML}{FFFFFF}
+  \definecolor{PapelOsc}{HTML}{F3F3F1}
+  \definecolor{CobreClaro}{HTML}{F7F3F1}
+  \definecolor{BidonClaro}{HTML}{FAF8F0}
+  \definecolor{LluviaClaro}{HTML}{F2F5F7}
+\else
+  \definecolor{Papel}{HTML}{F5F3EE}
+  \definecolor{PapelOsc}{HTML}{EAE6DD}
+  \definecolor{CobreClaro}{HTML}{F4E9E3}
+  \definecolor{BidonClaro}{HTML}{FBF3DF}
+  \definecolor{LluviaClaro}{HTML}{E9F0F3}
+\fi
+
+\definecolor{Tinta}{HTML}{192026}
+\definecolor{Gris}{HTML}{4E5A65}
+\definecolor{Regla}{HTML}{C5BFB3}
+\definecolor{Cobre}{HTML}{A65332}
+\definecolor{CobreOsc}{HTML}{7A3A20}
+\definecolor{Bidon}{HTML}{C9961A}
+\definecolor{BidonOsc}{HTML}{8E670E}
+\definecolor{Lluvia}{HTML}{355466}
+\definecolor{LluviaOsc}{HTML}{223845}
+
+\pagecolor{Papel}
+\color{Tinta}
+
+% --- Paquetes auxiliares ----------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta,patterns,decorations.pathmorphing}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{needspace}
+\RequirePackage{multicol}
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CobreOsc,
+  urlcolor=LluviaOsc,
+  citecolor=LluviaOsc
+}
+
+% --- Listas compactas -------------------------------------------------------
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt,label=\textcolor{Cobre}{\rule[0.35ex]{0.35em}{0.35em}}}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt,parsep=0pt}
+
+% --- Cabeceras y pies de página ---------------------------------------------
+\newcommand{\chasmRunningTitle}{\ifchasmenglish CHASM ZERO · DUBLIN 2088\else SIMA CERO · DUBLÍN 2088\fi}
+\newcommand{\chasmRunningEdition}{%
+  \ifchasmhandouts
+    \ifchasmenglish PRINTABLE HANDOUTS\else ATREZZO IMPRIMIBLE\fi
+  \else\ifchasmplayers
+    \ifchasmenglish PLAYERS' BOOKLET\else CUADERNO DE JUGADORES\fi
+  \else
+    \ifchasmenglish GAME MASTER'S BOOK\else LIBRO DEL DIRECTOR\fi
+  \fi\fi
+}
+
+\setlength{\headheight}{18pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Regla}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\ifchasmhandouts
+  \fancyhead[L]{\monofont\fontsize{6.5}{8}\selectfont\color{Gris}\chasmRunningTitle}
+  \fancyhead[R]{\monofont\fontsize{6.5}{8}\selectfont\color{Cobre}\chasmRunningEdition}
+  \fancyfoot[C]{\monofont\fontsize{6.5}{8}\selectfont\color{Gris}\thepage}
+\else
+  \fancyhead[LE]{\monofont\fontsize{6.2}{7.5}\selectfont\color{Gris}\chasmRunningTitle}
+  \fancyhead[RO]{\monofont\fontsize{6.2}{7.5}\selectfont\color{Gris}\nouppercase{\leftmark}}
+  \fancyfoot[LE,RO]{\monofont\fontsize{7}{8}\selectfont\color{Tinta}\bfseries\thepage}
+  \fancyfoot[LO,RE]{\monofont\fontsize{5.8}{7}\selectfont\color{Gris}\chasmRunningEdition}
+\fi
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\monofont\fontsize{7}{8}\selectfont\color{Gris}\thepage}%
+}
+
+% --- Títulos de capítulo y sección (solo book) ------------------------------
+\ifchasmhandouts\else
+  \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+  \titleformat{\chapter}[display]
+    {\normalfont\color{Tinta}}
+    {\monofont\fontsize{7}{8}\selectfont\color{Cobre}\MakeUppercase{\chaptertitlename~\thechapter}}
+    {2pt}
+    {\displayfont\fontsize{22}{24}\selectfont}
+    [\vspace{3pt}{\color{Cobre}\hrule height 1.2pt}\vspace{1.5pt}{\color{Regla}\hrule height 0.4pt}]
+  \titlespacing*{\chapter}{0pt}{-6mm}{6mm}
+
+  \titleformat{\section}
+    {\displayfont\fontsize{13.5}{15}\selectfont\color{LluviaOsc}}
+    {}{0pt}{\MakeUppercase}
+    [\vspace{1.5pt}{\color{Regla}\hrule height 0.5pt}]
+  \titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}
+
+  \titleformat{\subsection}
+    {\uifont\bfseries\fontsize{9.6}{11.5}\selectfont\color{CobreOsc}}
+    {}{0pt}{}
+  \titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{2pt}
+
+  \titleformat{\subsubsection}
+    {\uifont\bfseries\fontsize{8.8}{10.5}\selectfont\color{Tinta}}
+    {}{0pt}{}
+  \titlespacing*{\subsubsection}{0pt}{4pt}{1.5pt}
+
+  % Índice limpio
+  \titlecontents{chapter}[0pt]{\addvspace{4pt}\uifont\bfseries\fontsize{8.8}{10.5}\selectfont\color{Tinta}}
+    {\color{Cobre}\thecontentslabel.\enspace}{}{\hfill\monofont\fontsize{8}{10}\selectfont\color{LluviaOsc}\thecontentspage}
+  \titlecontents{section}[1.4em]{\uifont\fontsize{8}{10}\selectfont\color{Gris}}
+    {}{}{\titlerule*[0.6pc]{\color{Regla}.}\monofont\fontsize{7.5}{9.5}\selectfont\color{Gris}\thecontentspage}
+\fi
+
+% --- Portada a sangre (A5) --------------------------------------------------
+% \portada{TITLE}{SUBTITLE}{FOOTER_LEFT}{FOOTER_SUB}{EDITION_TAG}
+\newcommand{\portada}[5]{%
+  \clearpage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Fondo imagen a sangre
+    \node[inner sep=0pt,anchor=center] at (current page.center)
+      {\includegraphics[width=152mm,height=214mm,keepaspectratio=false]{portada.png}};
+    % Velo superior oscuro para contraste de título
+    \shade[top color=Tinta,bottom color=Tinta,opacity=0.88]
+      ([shift={(-2mm,2mm)}]current page.north west) rectangle ([shift={(2mm,-53mm)}]current page.north east);
+    \draw[Cobre,line width=0.9pt] ([shift={(11mm,-53mm)}]current page.north west) -- ([shift={(-11mm,-53mm)}]current page.north east);
+    % Banda superior fina de cobre y amarillo bidón
+    \fill[Cobre] ([shift={(11mm,-13mm)}]current page.north west) rectangle ([shift={(34mm,-14.6mm)}]current page.north west);
+    \fill[Bidon] ([shift={(36mm,-13mm)}]current page.north west) rectangle ([shift={(46mm,-14.6mm)}]current page.north west);
+    \node[anchor=west,text=Papel!85,font=\monofont\fontsize{6.2}{7.2}\selectfont]
+      at ([shift={(49mm,-13.8mm)}]current page.north west) {\ifchasmenglish DUBLIN · NORTHSIDE · 2088\else DUBLÍN · NORTHSIDE · 2088\fi};
+    % Título principal
+    \node[anchor=north west,text=Papel,font=\displayfont\fontsize{38}{38}\selectfont,align=left,text width=126mm]
+      at ([shift={(11mm,-18.5mm)}]current page.north west){#1};
+    \node[anchor=north west,text=Papel!88,font=\itshape\fontsize{9.6}{12}\selectfont,align=left,text width=122mm]
+      at ([shift={(11mm,-36.5mm)}]current page.north west){#2};
+    % Banda inferior oscura
+    \fill[Tinta,fill opacity=0.88]
+      ([shift={(-2mm,-2mm)}]current page.south west) rectangle ([shift={(2mm,22mm)}]current page.south east);
+    \draw[Bidon,line width=1.4pt]
+      ([shift={(11mm,22mm)}]current page.south west) -- ([shift={(-11mm,22mm)}]current page.south east);
+    \node[anchor=west,text=Papel,font=\displayfont\fontsize{12}{13}\selectfont]
+      at ([shift={(11mm,14.5mm)}]current page.south west){#3};
+    \node[anchor=west,text=Regla,font=\monofont\fontsize{5.8}{7}\selectfont]
+      at ([shift={(11mm,8mm)}]current page.south west){#4};
+    \node[anchor=east,text=Papel!90,font=\monofont\fontsize{6.0}{7.5}\selectfont,align=right]
+      at ([shift={(-11mm,11.2mm)}]current page.south east){#5\\samtzai · CC BY-NC-SA 4.0};
+  \end{tikzpicture}\null\clearpage
+}
+
+% --- Contraportada ----------------------------------------------------------
+% \contraportada{HEADER}{BODY}
+\newcommand{\contraportada}[2]{%
+  \clearpage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Papel] ([shift={(-2mm,-2mm)}]current page.south west) rectangle ([shift={(2mm,2mm)}]current page.north east);
+    \fill[Tinta] ([shift={(-2mm,2mm)}]current page.north west) rectangle ([shift={(2mm,-22mm)}]current page.north east);
+    \draw[Cobre,line width=1.4pt] ([shift={(13mm,-22mm)}]current page.north west) -- ([shift={(-13mm,-22mm)}]current page.north east);
+    \node[anchor=west,text=Papel,font=\monofont\fontsize{6.5}{8}\selectfont]
+      at ([shift={(13mm,-12.5mm)}]current page.north west){#1};
+    \node[anchor=east,text=Bidon,font=\monofont\fontsize{6.5}{8}\selectfont]
+      at ([shift={(-13mm,-12.5mm)}]current page.north east){53°21'N · 6°14'W};
+    \node[anchor=north west,text=Tinta,text width=122mm,align=left]
+      at ([shift={(13mm,-32mm)}]current page.north west){#2};
+    % Pie de contraportada
+    \draw[Regla,line width=0.5pt] ([shift={(13mm,22mm)}]current page.south west) -- ([shift={(-13mm,22mm)}]current page.south east);
+    \node[anchor=west,text=Gris,font=\monofont\fontsize{6.0}{8}\selectfont,align=left]
+      at ([shift={(13mm,13mm)}]current page.south west){samtzai · CC BY-NC-SA 4.0\\github.com/samtzai/chasm-zero};
+    \node[anchor=east,text=CobreOsc,font=\displayfont\fontsize{11}{12}\selectfont]
+      at ([shift={(-13mm,13mm)}]current page.south east){\ifchasmenglish CHASM ZERO\else SIMA CERO\fi};
+  \end{tikzpicture}\null\clearpage
+}
+
+% --- Separador de Parte -----------------------------------------------------
+% \parte{NUM}{TITLE}{DESC}
+\newcommand{\parte}[3]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{34mm}
+  {\monofont\fontsize{7.5}{9}\selectfont\color{Cobre}\MakeUppercase{#1}}\par
+  \vspace{3mm}
+  {\displayfont\fontsize{30}{32}\selectfont\color{Tinta}\MakeUppercase{#2}}\par
+  \vspace{4mm}
+  {\color{Bidon}\rule{28mm}{1.8pt}}\hspace{2mm}{\color{Cobre}\rule{14mm}{1.8pt}}\par
+  \vspace{6mm}
+  {\fontsize{10}{14.5}\selectfont\color{Gris}#3}\par
+  \vfill
+  \clearpage
+}
+
+% --- Ilustración documental de escena ---------------------------------------
+% \escenaimagen{FILENAME}{CAPTION}
+\newcommand{\escenaimagen}[2]{%
+  \begin{center}
+    \vspace{2pt}
+    \begin{tikzpicture}
+      \node[inner sep=0pt,draw=Tinta!60,line width=0.6pt] (img)
+        {\includegraphics[width=\linewidth]{#1}};
+      \draw[Cobre,line width=1.4pt] (img.south west) -- (img.south east);
+    \end{tikzpicture}\par\vspace{1.5pt}
+    {\monofont\fontsize{6.5}{8}\selectfont\color{Gris}#2}
+    \vspace{2pt}
+  \end{center}
+}
+
+% --- Cajas editoriales (tcolorbox) ------------------------------------------
+% Caja de lectura en voz alta
+\newtcolorbox{leer}{%
+  breakable,
+  enhanced,
+  colback=PapelOsc,
+  colframe=Cobre,
+  boxrule=0pt,
+  leftrule=2.6pt,
+  arc=0pt,
+  left=8pt,right=7pt,top=6pt,bottom=6pt,
+  before skip=6pt,after skip=6pt,
+  fontupper=\itshape\fontsize{9.2}{12.5}\selectfont\color{Tinta}
+}
+
+% Caja de notas del Director
+\newtcolorbox{cajadj}[1]{%
+  breakable,
+  enhanced,
+  colback=LluviaClaro,
+  colframe=Lluvia,
+  boxrule=0.4pt,
+  leftrule=2.6pt,
+  arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  before skip=6pt,after skip=6pt,
+  coltitle=Papel,
+  colbacktitle=LluviaOsc,
+  fonttitle=\uifont\bfseries\fontsize{8}{9.5}\selectfont,
+  title={\MakeUppercase{#1}},
+  fontupper=\fontsize{8.8}{11.8}\selectfont
+}
+
+% Caja de pista física / papel Tyvek / impresora Doolin-4
+\newtcolorbox{cajatyvek}[1]{%
+  breakable,
+  enhanced,
+  colback=BidonClaro,
+  colframe=BidonOsc,
+  boxrule=0.7pt,
+  borderline={0.7pt}{0pt}{BidonOsc,dashed},
+  frame hidden,
+  arc=0pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=6pt,after skip=6pt,
+  coltitle=Tinta,
+  colbacktitle=Bidon!30,
+  fonttitle=\monofont\bfseries\fontsize{7.2}{8.5}\selectfont,
+  title={#1},
+  fontupper=\monofont\fontsize{8}{10.5}\selectfont\color{Tinta}
+}
+
+% Caja de reglas / resumen mecánico
+\newtcolorbox{cajareglas}[1]{%
+  breakable,
+  enhanced,
+  colback=PapelOsc,
+  colframe=Tinta,
+  boxrule=0pt,
+  toprule=1.4pt,
+  bottomrule=0.8pt,
+  arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  before skip=6pt,after skip=6pt,
+  coltitle=CobreOsc,
+  colbacktitle=PapelOsc,
+  fonttitle=\displayfont\fontsize{11}{12.5}\selectfont,
+  title={\MakeUppercase{#1}},
+  fontupper=\fontsize{8.8}{11.8}\selectfont
+}
+
+% --- Cabezal de escena ------------------------------------------------------
+% \escenacabezal{NUM}{TITULO}{LUGAR}{HORA}{DURACION}
+\newcommand{\escenacabezal}[5]{%
+  \needspace{10\baselineskip}
+  \vspace{4pt}
+  \noindent\begin{tikzpicture}
+    \node[inner sep=0pt,anchor=north west,text width=\linewidth] (box) {%
+      {\monofont\fontsize{6.8}{8}\selectfont\color{Cobre}\bfseries #1}\hfill
+      {\monofont\fontsize{6.5}{8}\selectfont\color{Gris}#3 · #4 · #5}\par\vspace{1.5pt}
+      {\displayfont\fontsize{14.5}{16}\selectfont\color{Tinta}\MakeUppercase{#2}}
+    };
+    \draw[Cobre,line width=1.2pt] ([yshift=-2pt]box.south west) -- ([yshift=-2pt]box.south east);
+  \end{tikzpicture}
+  \par\vspace{3pt}
+}
+
+% --- Reloj de Firma Térmica (6 segmentos, TikZ) -----------------------------
+% \relojtermico[FILLED]{LABEL}
+\newcommand{\relojtermico}[2][0]{%
+  \begin{tikzpicture}[baseline=-0.4ex]
+    \def\R{0.68cm}
+    \foreach \i in {1,...,6}{%
+      \pgfmathsetmacro{\aStart}{90 - (\i-1)*60}
+      \pgfmathsetmacro{\aEnd}{90 - \i*60}
+      \pgfmathsetmacro{\aMid}{90 - (\i-0.5)*60}
+      \ifnum\i>#1
+        \fill[Papel] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+      \else
+        \ifnum\i<3
+          \fill[Bidon!75] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+        \else\ifnum\i<5
+          \fill[Cobre!80] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+        \else
+          \fill[Tinta!85] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+        \fi\fi
+      \fi
+      \draw[Tinta,line width=0.7pt] (0,0) -- (\aStart:\R) arc (\aStart:\aEnd:\R) -- cycle;
+      \node[font=\monofont\bfseries\fontsize{6.2}{7}\selectfont,text=\ifnum\i>#1 Tinta\else Papel\fi]
+        at (\aMid:0.64*\R) {\i};
+    }
+    \draw[Tinta,line width=1.1pt] (0,0) circle (\R);
+    \node[anchor=west,font=\uifont\bfseries\fontsize{8}{9.5}\selectfont,text=Tinta] at (0.95cm,0.16cm) {#2};
+    \node[anchor=west,font=\monofont\fontsize{6.2}{7.5}\selectfont,text=Gris] at (0.95cm,-0.22cm)
+      {\ifchasmenglish 1–2 Soft · 3–4 Hunt · 5–6 Sweep\else 1–2 Presión · 3–4 Caza · 5–6 Barrido\fi};
+  \end{tikzpicture}%
+}
+
+% --- Ficha compacta de PJ (1 página A5 limpia) ------------------------------
+% \fichaPJ{NOMBRE}{ROL}{ORIGEN}{IMAGEN}{CUERDA}{CABLE}{CALLE}{ESPECIALIDAD}{PERFIL}{EQUIPO}{VINCULO}{SECRETO}
+\newcommand{\fichaPJ}[9]{%
+  \def\pjNombre{#1}%
+  \def\pjRol{#2}%
+  \def\pjOrigen{#3}%
+  \def\pjImg{#4}%
+  \def\pjCuerda{#5}%
+  \def\pjCable{#6}%
+  \def\pjCalle{#7}%
+  \def\pjEsp{#8}%
+  \def\pjPerfil{#9}%
+  \fichaPJRest
+}
+\newcommand{\fichaPJRest}[3]{%
+  \clearpage
+  % Cabecera con retrato + datos
+  \noindent\begin{minipage}[t]{34mm}
+    \vspace{0pt}
+    \begin{tikzpicture}
+      \node[inner sep=0pt,draw=Tinta,line width=0.7pt] (pic)
+        {\includegraphics[width=33mm,height=44mm,keepaspectratio=false]{\pjImg}};
+      \draw[Bidon,line width=1.6pt] (pic.south west) -- (pic.south east);
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{83mm}
+    \vspace{0pt}
+    {\monofont\fontsize{6.5}{7.5}\selectfont\color{Cobre}\MakeUppercase{\pjOrigen}}\par\vspace{1pt}
+    {\displayfont\fontsize{20}{21}\selectfont\color{Tinta}\MakeUppercase{\pjNombre}}\par\vspace{1pt}
+    {\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{LluviaOsc}\pjRol}\par\vspace{4pt}
+    % Tres Enfoques en cajas limpias
+    \noindent\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+      \cellcolor{PapelOsc}\textbf{\monofont\fontsize{6.5}{7.5}\selectfont \ifchasmenglish ROPE\else CUERDA\fi} &
+      \cellcolor{PapelOsc}\textbf{\monofont\fontsize{6.5}{7.5}\selectfont \ifchasmenglish WIRE\else CABLE\fi} &
+      \cellcolor{PapelOsc}\textbf{\monofont\fontsize{6.5}{7.5}\selectfont \ifchasmenglish STREET\else CALLE\fi} \\
+      \cellcolor{Tinta}\textcolor{Papel}{\displayfont\fontsize{14}{16}\selectfont \pjCuerda} &
+      \cellcolor{Tinta}\textcolor{Papel}{\displayfont\fontsize{14}{16}\selectfont \pjCable} &
+      \cellcolor{Tinta}\textcolor{Papel}{\displayfont\fontsize{14}{16}\selectfont \pjCalle} \\
+    \end{tabularx}\par\vspace{4pt}
+    {\uifont\bfseries\fontsize{7.5}{9}\selectfont\color{CobreOsc}\ifchasmenglish SPECIALTY (+1d6 keep best 2):\else ESPECIALIDAD (+1d6 elige 2 mejores):\fi}\par
+    {\fontsize{8.3}{10.5}\selectfont\pjEsp}
+  \end{minipage}\par\vspace{5pt}
+  {\color{Regla}\hrule height 0.5pt}\par\vspace{4pt}
+  {\uifont\bfseries\fontsize{8}{9.5}\selectfont\color{LluviaOsc}\ifchasmenglish PROFILE\else PERFIL\fi}\par\vspace{1pt}
+  {\fontsize{8.7}{11.5}\selectfont\pjPerfil}\par\vspace{4pt}
+  {\uifont\bfseries\fontsize{8}{9.5}\selectfont\color{LluviaOsc}\ifchasmenglish GEAR \& CHROME\else EQUIPO Y CROMO\fi}\par\vspace{1pt}
+  {\fontsize{8.7}{11.5}\selectfont #1}\par\vspace{4pt}
+  {\uifont\bfseries\fontsize{8}{9.5}\selectfont\color{LluviaOsc}\ifchasmenglish BOND\else VÍNCULO\fi}\par\vspace{1pt}
+  {\fontsize{8.7}{11.5}\selectfont #2}\par\vspace{5pt}
+  \begin{tcolorbox}[
+    enhanced,
+    colback=CobreClaro,
+    colframe=Cobre,
+    boxrule=0.6pt,
+    leftrule=2.8pt,
+    arc=0pt,
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    coltitle=Papel,
+    colbacktitle=CobreOsc,
+    fonttitle=\monofont\bfseries\fontsize{7}{8.5}\selectfont,
+    title=\ifchasmenglish CONFIDENTIAL SECRET (KEEP HIDDEN UNTIL REVEALED)\else SECRETO CONFIDENCIAL (NO LEER EN VOZ ALTA)\fi,
+    fontupper=\fontsize{8.4}{11}\selectfont
+  ]
+    #3
+  \end{tcolorbox}
+}
+
+% --- Tabla compacta estilizada ----------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\encabezadotabla}{\rowcolor{PapelOsc}\color{Tinta}\uifont\bfseries\fontsize{7.8}{9.5}\selectfont}
+
+\endinput

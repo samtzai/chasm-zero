@@ -1,0 +1,86 @@
+% ============================================================================
+% Sima Cero — Cuaderno de Jugadores (100 % sin spoilers, A5)
+% Compilar: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex jugadores.tex
+% ============================================================================
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[spanish,jugadores]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Sima Cero — Cuaderno de Jugadores},
+  pdfauthor={samtzai},
+  pdfsubject={Cuaderno sin spoilers · Sistema Firma Térmica y fichas pregeneradas}
+}
+
+\begin{document}
+\frontmatter
+\portada
+  {SIMA CERO}
+  {Cuaderno de jugadores · Todo lo que necesitas para sobrevivir a la noche sin spoilers.}
+  {CUADERNO DE JUGADORES}
+  {SIN SPOILERS · REGLAS EN 2 PÁGINAS + 4 FICHAS PREGENERADAS}
+  {EDICIÓN EN ESPAÑOL}
+
+\thispagestyle{empty}
+\vspace*{6mm}
+{\displayfont\fontsize{18}{20}\selectfont\color{Tinta}BIENVENIDOS AL NORTHSIDE}\par
+{\uifont\fontsize{8.8}{11}\selectfont\color{CobreOsc}Dublín · Viernes 19 de noviembre de 2088 · 100\,\% libre de spoilers}\par
+\vspace{3mm}
+{\color{Regla}\hrule height 0.5pt}
+\vspace{4mm}
+
+En 2088, \textbf{El Canon} ha encerrado la memoria pública europea tras licencias y contratos de \textbf{alquiler cognitivo}: rejillas de escucha en el salón, telemetría en el trabajo y peajes por consultar textos originales.
+
+Vosotros formáis el círculo clandestino del \textbf{DCU Caving Club (DCUCC)}. Para la universidad sois un club de espeleología que prepara salidas a las cuevas de The Burren; en secreto, sois correos de frío profundo que mueven archivos desconectados dentro de \textbf{bidones estancos amarillos forrados de cobre}.
+
+\begin{cajareglas}{Cuatro reglas de supervivencia en 2088}
+  \begin{enumerate}
+    \item \textbf{El aire está muerto:} ni Wi-Fi ni redes móviles son seguros; todo archivo viaja en jaula Faraday y se copia por cable físico.
+    \item \textbf{El frío es dinero:} una máquina local arde en segundos; el agua helada y el blindaje valen más que la munición.
+    \item \textbf{El enemigo es el vatio:} los contadores inteligentes y los drones térmicos \emph{Sabueso} cazan calor, no nombres.
+    \item \textbf{La cuerda os une:} dependéis unos de otros en el pozo y en la calle, aunque cada uno arrastre un secreto propio.
+  \end{enumerate}
+\end{cajareglas}
+
+\begin{cajadj}{Cómo empezar la partida}
+  Elegid personaje en las páginas siguientes (\textbf{Eneko/Amaia}, \textbf{Tunde} y \textbf{Ciara} para 3 jugadores; añadid a \textbf{Mateus} si sois 4). Leed vuestro \textbf{Secreto Confidencial} en silencio y anotad juntos una utilidad y una manía para \textbf{Doolin-4}, el bidón oráculo del club.
+\end{cajadj}
+
+\vfill
+{\monofont\fontsize{6.3}{8}\selectfont\color{Gris}samtzai · CC BY-NC-SA 4.0 · github.com/samtzai/chasm-zero}
+
+\mainmatter
+\input{chapters/04_reglas_jugadores}
+
+\chapter{La Cuadrilla del DCUCC}
+Las cuatro páginas siguientes contienen las fichas listas para repartir. \textbf{No leas la ficha de otro jugador} si quieres conservar la sorpresa de sus secretos durante la noche.
+
+\input{chapters/10_fichas_pjs}
+
+\clearpage
+\chapter*{Doolin-4 y Notas de Mesa}
+\addcontentsline{toc}{chapter}{Doolin-4 y Notas de Mesa}
+
+{\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{LluviaOsc}PERSONALIZACIÓN DE DOOLIN-4 (1 UTILIDAD + 1 MANÍA POR JUGADOR)}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{|L{26mm}|X|X|}
+  \hline
+  \encabezadotabla Jugador/a & Utilidad instalada & Manía de impresión \\
+  \hline
+  1. & & \\ \hline
+  2. & & \\ \hline
+  3. & & \\ \hline
+  4. & & \\ \hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{6mm}
+{\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{LluviaOsc}PISTAS Y ANOTACIONES DE LA NOCHE}\par\vspace{3pt}
+\foreach \n in {1,...,11}{\noindent{\color{Regla}\rule{\linewidth}{0.4pt}}\par\vspace{6.5mm}}
+
+\contraportada{CUADERNO DE JUGADORES // SIN SPOILERS}{%
+  {\displayfont\fontsize{16}{18}\selectfont\color{CobreOsc}SIMA CERO}\par\vspace{3mm}
+  {\fontsize{9.2}{13}\selectfont
+  Este cuaderno contiene únicamente lo que saben los personajes del \textbf{DCU Caving Club} al abrirse la noche del viernes 19 de noviembre de 2088: las cuatro reglas de la calle, el sistema completo \textbf{Firma Térmica} en dos páginas y las cuatro fichas pregeneradas.\par\vspace{3mm}
+  Guarda tu \textbf{Secreto Confidencial} hasta que la historia lo saque a la luz.}
+}
+\end{document}

@@ -1,0 +1,64 @@
+% ============================================================================
+% 04_reglas_jugadores.tex — Sistema Firma Térmica (exactamente 2 páginas A5)
+% Compartido por main.pdf y jugadores.pdf
+% ============================================================================
+\chapter{Sistema: Firma Térmica}
+
+\emph{Firma Térmica} es un motor narrativo de dos dados de seis caras (\textbf{2d6}) diseñado para una sola noche de tensión continua. No hay puntos de vida ni largas listas de habilidades: solo tus manos, el frío que consigas conservar y el calor que dejas atrás.
+
+\section{Los tres Enfoques y tu Especialidad}
+Cada personaje reparte \textbf{+2, +1 y +0} entre tres Enfoques físicos y prácticos:
+\begin{itemize}
+  \item \textbf{Cuerda:} espeleología, rápel SRT, trepar, sigilo físico, conducción bajo presión y aguantar el golpe.
+  \item \textbf{Cable:} hardware, jaulas Faraday, refrigeración, cableado físico, lectura de terminales y modelos air-gapped.
+  \item \textbf{Calle:} labia, leer personas, contactos del Northside, orientarse por callejones y mantener la calma bajo vigilancia.
+\end{itemize}
+Además, cada personaje tiene una \textbf{Especialidad}. Cuando una acción encaja directamente con tu Especialidad, tiras \textbf{3d6 y te quedas con los 2 dados más altos} antes de sumar tu Enfoque.
+
+\section{La tirada básica}
+Solo se tira cuando la acción conlleva riesgo real, prisa o ruido térmico. Tira \textbf{2d6 + Enfoque} (aplica \textbf{−1} si la acción es \emph{Difícil}):
+
+\begin{cajareglas}{Resultados de la tirada (2d6 + Enfoque)}
+  \begin{itemize}
+    \item \textbf{10 o más — Éxito pleno:} logras tu objetivo con limpieza y sin dejar rastro.
+    \item \textbf{7 a 9 — Éxito con coste:} lo consigues, pero debes elegir \textbf{uno}: gastar \textbf{1 Frío} de la reserva común, marcar \textbf{+1 Firma Térmica} en el reloj del grupo o aceptar una complicación narrativa que propone el Director.
+    \item \textbf{6 o menos — Complicación:} la situación escala y el Director introduce un problema serio (y \textbf{+1 Firma Térmica} si la acción era ruidosa o usaba energía). \textbf{Un fallo nunca bloquea una pista esencial:} la historia siempre avanza, aunque más cara.
+  \end{itemize}
+\end{cajareglas}
+
+\textbf{Ayudar a un compañero:} si describes cómo cubres, iluminas o aseguras la acción de otro jugador, le otorgas \textbf{+1} a su tirada (máximo +1 por escena), pero compartes el riesgo si sale 6−.
+
+\clearpage
+\section{El Reloj de Firma Térmica}
+El grupo comparte un único reloj de \textbf{6 segmentos}. Empieza en \textbf{0} al arrancar la Escena 1.1. Cada vez que una máquina se calienta, un cable chispea o una huida deja huella, se rellena un segmento:
+
+\begin{center}
+  \relojtermico[0]{RELOJ DE FIRMA TÉRMICA (0–6)}
+\end{center}
+
+\begin{tabularx}{\linewidth}{@{}L{16mm} L{26mm} X@{}}
+  \toprule
+  \encabezadotabla Marcas & Fase & Efecto en la ciudad \\
+  \midrule
+  \textbf{1–2} & Presión blanda & Avisos educados de alquiler y RRHH, miradas largas, patrullas lejanas en los cruces. \\
+  \addlinespace[2pt]
+  \textbf{3–4} & Caza térmica & Drones \emph{Sabueso} barren tejados y patios; tarjetas Leap Card suspendidas; furgonetas del MIE activas. \\
+  \addlinespace[2pt]
+  \textbf{5–6} & Barrido total & Cierre del Northside, comandos descendiendo sobre Poolbeg y \textbf{tirada final de acoplamiento Difícil (−1)}. \\
+  \bottomrule
+\end{tabularx}
+
+\section{La Reserva de Frío}
+El frío sustituye a las listas de consumibles y latas sueltas. Al empezar la noche, la mesa recibe una reserva compartida de fichas físicas de \textbf{Frío}:
+\begin{itemize}
+  \item \textbf{4 fichas de Frío} para una cuadrilla de 3 jugadores (\textbf{5 fichas} para 4 jugadores).
+  \item \textbf{Gastar 1 Frío:} cancela al instante un punto de \textbf{+1 Firma Térmica} recién recibido (por ejemplo, al elegir coste en un 7–9 o al absorber un fallo ruidoso).
+  \item \textbf{Enfriar el reloj:} si el grupo consigue un respiro seguro con agua helada o blindaje (como la bañera de Marino), puede gastar \textbf{1 Frío} para borrar \textbf{1 segmento} ya marcado del Reloj.
+\end{itemize}
+
+\section{Overclock de Doolin-4}
+Una vez por escena para todo el grupo, cuando necesitéis forzar un resultado imposible, podéis pulsar el puente manual de \textbf{Doolin-4}:
+\begin{itemize}
+  \item Sube cualquier tirada \textbf{un escalón}: un \textbf{6−} pasa a \textbf{7–9}, o un \textbf{7–9} pasa a \textbf{10+}.
+  \item \textbf{Coste obligatorio:} el grupo marca \textbf{+1 Firma Térmica} (no cancelable con Frío) y la impresora térmica de Doolin-4 escupe una \textbf{tira de Tyvek corrupta o paranoica} que añade un pequeño problema en la ficción.
+\end{itemize}

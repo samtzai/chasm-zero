@@ -1,0 +1,53 @@
+% ============================================================================
+% Chasm Zero — Game Master's Book (English Edition, A5)
+% Compile: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex main.tex
+% ============================================================================
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[english]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Chasm Zero — Game Master's Book},
+  pdfauthor={samtzai},
+  pdfsubject={Tabletop RPG · Vertical Smuggling in 2088 Dublin}
+}
+
+\begin{document}
+\frontmatter
+\portada
+  {CHASM ZERO}
+  {Vertical smuggling, thermal stealth, and enclosed memory in 2088 Dublin.}
+  {GAME MASTER'S BOOK}
+  {THERMAL SIGNATURE SYSTEM (2D6) · 3 SESSIONS · 3–4 PLAYERS}
+  {ENGLISH EDITION}
+
+\input{chapters/00_credits}
+
+\mainmatter
+\parte{Part I}{Dublin, 2088}{Cognitive enclosure, real Northside geography,\\and the three factions contesting the night.\\Spoiler-free: safe to read before play.}
+\input{chapters/01_dublin2088}
+\input{chapters/02_geography}
+\input{chapters/03_factions}
+
+\parte{Part II}{Thermal Signature System}{A standalone two-page 2d6 narrative engine\\built around the heat you leave behind\\and the cold you manage to keep.}
+\input{chapters/04_rules}
+
+\parte{Part III}{One Single Night}{For the Game Master's eyes only.\\Friday 19 November 2088, 21:45 — Saturday 20, 07:30.\\Three acts, three endings, and a rope over the sea.}
+\input{chapters/05_truth}
+\input{chapters/06_act1}
+\input{chapters/07_act2}
+\input{chapters/08_act3}
+\input{chapters/09_endings}
+
+\parte{Part IV}{Dossiers \& Reference}{Four pregenerated characters ready for the table\\and the Game Master's quick-reference screen.}
+\input{chapters/10_pregens}
+\input{chapters/11_reference}
+
+\contraportada{FILE DCUCC-2088 // BACK COVER}{%
+  {\displayfont\fontsize{16}{18}\selectfont\color{CobreOsc}THE AIR IS DEAD. COLD IS MONEY.}\par\vspace{3mm}
+  {\fontsize{9.2}{13}\selectfont
+  Dublin, Friday 19 November 2088. The platforms have locked Europe's shared memory inside \textbf{The Canon}: to keep a damp room in the Northside, you sign domestic listening clauses and rent your own language back by the month.\par\vspace{2mm}
+  You are the inner circle of the \textbf{DCU Caving Club}: by day, you prep weekend trips to the limestone caves of the Burren; by night, you move air-gapped archives inside copper-lined yellow barrels to slip past \emph{Hound} thermal drones.\par\vspace{2mm}
+  At 21:45, the club van rolls back into the Minor Hall yard on its own — driver's seat empty, an unfamiliar barrel in the cargo bay, and a hasty note from your captain, Nora Gallagher. You have until dawn to cross the Northside, abseil thirty-five metres beneath the Poolbeg chimneys, and decide who holds the city's key.\par\vspace{4mm}}
+  {\monofont\fontsize{6.6}{9}\selectfont\color{LluviaOsc}INCLUDES THERMAL SIGNATURE SYSTEM (2D6) · 3 SESSIONS · 3–4 PLAYERS + GM\\COMPLETE BOOK + SPOILER-FREE PLAYERS' BOOKLET + PRINTABLE A4 HANDOUTS}
+}
+\end{document}

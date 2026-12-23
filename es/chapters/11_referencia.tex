@@ -1,0 +1,71 @@
+% ============================================================================
+% 11_referencia.tex — Pantalla de referencia rápida y mapa del Northside
+% ============================================================================
+\chapter{Referencia del Director}
+
+Esta sección reúne en un vistazo el mapa esquemático del Northside a Poolbeg, la chuleta de PNJs, los umbrales del Reloj de Firma Térmica y sugerencias de ambiente sonoro para dirigir las tres sesiones sin hojear el libro.
+
+\section{Mapa esquemático: Northside a Poolbeg}
+\begin{center}
+\begin{tikzpicture}[scale=0.82, every node/.style={font=\uifont\fontsize{7.2}{8.5}\selectfont}]
+  % Fondo agua bahía
+  \fill[LluviaClaro] (6.8,-0.4) rectangle (13.6,8.2);
+  \node[font=\monofont\fontsize{6.5}{8}\selectfont,text=Lluvia,rotate=-12] at (10.6,4.7) {BAHÍA DE DUBLÍN};
+
+  % Costa aproximada
+  \draw[Lluvia,line width=1.4pt] (6.8,8.2) .. controls (7.0,6.2) and (7.6,4.8) .. (7.2,3.4)
+    .. controls (6.7,2.2) and (7.5,1.4) .. (8.6,1.2) -- (12.8,1.2);
+  % Espigón Great South Wall
+  \draw[Tinta,line width=2pt] (8.6,1.2) -- (12.8,1.2);
+  \node[font=\monofont\fontsize{5.5}{6.5}\selectfont,text=Gris] at (10.8,0.8) {Great South Wall};
+
+  % Rutas principales
+  \draw[Cobre,line width=1.1pt,dashed] (2.2,7.3) -- (2.2,5.3) -- (5.5,5.3) -- (7.4,3.8);
+  \draw[BidonOsc,line width=1.0pt,dotted] (2.2,7.3) -- (0.9,3.5) -- (4.8,3.6);
+  \draw[LluviaOsc,line width=1.2pt,-{Stealth}] (7.4,3.8) .. controls (8.8,3.1) and (9.5,2.2) .. (10.3,1.45);
+
+  % Nodos
+  \node[circle,fill=Bidon,draw=Tinta,inner sep=2.2pt] (dcu) at (2.2,7.3) {};
+  \node[anchor=west,align=left] at (2.45,7.45) {\textbf{1. DCU Glasnevin}\\Minor Hall · McNulty/Redbrick};
+
+  \node[circle,fill=Cobre,draw=Tinta,inner sep=2.2pt] (parnell) at (0.9,3.5) {};
+  \node[anchor=north west,align=left] at (0.1,3.25) {\textbf{2. Parnell St}\\Batuque (Pookas)};
+
+  \node[circle,fill=Lluvia,draw=Tinta,inner sep=2.2pt] (mie) at (3.7,5.3) {};
+  \node[anchor=south,align=center] at (3.7,5.55) {\textbf{Griffith Ave / MIE}\\(El Canon)};
+
+  \node[circle,fill=Cobre,draw=Tinta,inner sep=2.2pt] (marino) at (5.5,5.3) {};
+  \node[anchor=south,align=center] at (5.9,5.55) {\textbf{3. Marino}\\Casa + Casino};
+
+  \node[circle,fill=LluviaOsc,draw=Tinta,inner sep=2.2pt] (clontarf) at (7.4,3.8) {};
+  \node[anchor=east,align=right] at (7.15,3.8) {\textbf{4. Clontarf Rd}\\Estación DART};
+
+  \node[circle,fill=Tinta,draw=Bidon,line width=1pt,inner sep=2.6pt] (poolbeg) at (10.3,1.45) {};
+  \node[anchor=south west,align=left] at (10.45,1.6) {\textbf{5. POOLBEG}\\Sima Cero (−35\,m)};
+
+  % Brújula simple
+  \draw[Tinta,line width=0.8pt,-{Stealth}] (12.6,6.8) -- (12.6,7.7);
+  \node[font=\monofont\bfseries\fontsize{6.5}{7}\selectfont] at (12.6,7.95) {N};
+\end{tikzpicture}
+\end{center}
+
+\section{Chuleta rápida de PNJs}
+\begin{tabularx}{\linewidth}{@{}L{27mm} L{25mm} X@{}}
+  \toprule
+  \encabezadotabla Nombre & Facción / Rol & Tono y frase clave \\
+  \midrule
+  \textbf{Nora Gallagher} & Capitana DCUCC & Seca, leal, herida. \emph{«Vosotros habéis bajado el bidón; decidid quién apaga la luz.»} \\
+  \textbf{Declan Byrne} & El Canon (MIE) & Cansado, pragmático. \emph{«Si caigo el lunes, los hospitales se quedan sin triaje.»} \\
+  \textbf{Mairéad Kinsella} & La Logia (Casino) & Impecable, helada. \emph{«Sacrificamos un nodo callejero para salvar la memoria.»} \\
+  \textbf{Dudu} & Pookas / Comhar & Rápido, nervioso. \emph{«Cuatro minutos antes de que el calor nos delate.»} \\
+  \textbf{Meera Nair} & Compañera Marino & Práctica, cauta. \emph{«Si habláis de cosas raras, en la bañera con el grifo abierto.»} \\
+  \bottomrule
+\end{tabularx}
+
+\section{Ambiente sonoro y seguridad en mesa}
+\begin{itemize}
+  \item \textbf{Acto I:} lluvia constante sobre cristal, zumbido grave de transformador eléctrico y percusión industrial apagada en Parnell Street.
+  \item \textbf{Acto II:} viento fuerte entre árboles mojados, goteo metálico dentro de piedra hueca en el Casino y traqueteo lento de tren sobre raíles costeros en Clontarf.
+  \item \textbf{Acto III:} oleaje atlántico golpeando hormigón, eco húmedo en caverna y silencio casi total durante el debate final.
+  \item \textbf{Seguridad en mesa:} \emph{Sima Cero} toca vigilancia doméstica, deuda laboral, claustrofobia vertical y dilemas sin salida limpia. Acuerda al empezar una señal simple de pausa o rebobinado si alguien quiere rebajar la tensión física del descenso en Poolbeg.
+\end{itemize}

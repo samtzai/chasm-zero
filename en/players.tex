@@ -1,0 +1,86 @@
+% ============================================================================
+% Chasm Zero — Players' Booklet (100% Spoiler-Free, A5)
+% Compile: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex players.tex
+% ============================================================================
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[english,players]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Chasm Zero — Players' Booklet},
+  pdfauthor={samtzai},
+  pdfsubject={Spoiler-free booklet · Thermal Signature System and pregenerated sheets}
+}
+
+\begin{document}
+\frontmatter
+\portada
+  {CHASM ZERO}
+  {Players' Booklet · Everything you need to survive the night, completely spoiler-free.}
+  {PLAYERS' BOOKLET}
+  {SPOILER-FREE · 2-PAGE RULES + 4 PREGENERATED SHEETS}
+  {ENGLISH EDITION}
+
+\thispagestyle{empty}
+\vspace*{6mm}
+{\displayfont\fontsize{18}{20}\selectfont\color{Tinta}WELCOME TO THE NORTHSIDE}\par
+{\uifont\fontsize{8.8}{11}\selectfont\color{CobreOsc}Dublin · Friday 19 November 2088 · 100\,\% spoiler-free}\par
+\vspace{3mm}
+{\color{Regla}\hrule height 0.5pt}
+\vspace{4mm}
+
+In 2088, \textbf{The Canon} has locked Europe's public memory behind licences and \textbf{cognitive rent} contracts: listening grilles in the sitting room, telemetry at work, and tolls just to read an original manual.
+
+You are the clandestine inner circle of the \textbf{DCU Caving Club (DCUCC)}. To the university, you are a caving society prepping trips to the limestone caves of the Burren; in secret, you are deep-cold couriers moving air-gapped archives inside \textbf{copper-lined yellow waterproof barrels}.
+
+\begin{cajareglas}{Four rules of survival in 2088}
+  \begin{enumerate}
+    \item \textbf{The air is dead:} neither Wi-Fi nor mobile networks are safe; every archive travels inside a Faraday cage and copies only over physical wire.
+    \item \textbf{Cold is money:} a local machine burns hot in seconds; ice water and copper shielding are worth more than ammunition.
+    \item \textbf{The enemy is the watt:} smart meters and \emph{Hound} thermal drones hunt heat, not names.
+    \item \textbf{The rope binds you:} you rely on one another in the shaft and on the street, even when everyone is carrying a private secret.
+  \end{enumerate}
+\end{cajareglas}
+
+\begin{cajadj}{How to start play}
+  Pick a character on the following pages (\textbf{Eneko/Amaia}, \textbf{Tunde}, and \textbf{Ciara} for 3 players; add \textbf{Mateus} for 4). Read your \textbf{Confidential Secret} silently, then note down one utility and one quirk for \textbf{Doolin-4}, the club's oracle barrel.
+\end{cajadj}
+
+\vfill
+{\monofont\fontsize{6.3}{8}\selectfont\color{Gris}samtzai · CC BY-NC-SA 4.0 · github.com/samtzai/chasm-zero}
+
+\mainmatter
+\input{chapters/04_rules_players}
+
+\chapter{The DCUCC Crew}
+The next four pages hold your ready-to-play character sheets. \textbf{Do not read another player's sheet} if you want their secrets to hit hard during the night.
+
+\input{chapters/10_pc_sheets}
+
+\clearpage
+\chapter*{Doolin-4 \& Table Notes}
+\addcontentsline{toc}{chapter}{Doolin-4 \& Table Notes}
+
+{\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{LluviaOsc}DOOLIN-4 CUSTOMISATION (1 UTILITY + 1 QUIRK PER PLAYER)}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{|L{26mm}|X|X|}
+  \hline
+  \encabezadotabla Player & Installed utility & Printing quirk \\
+  \hline
+  1. & & \\ \hline
+  2. & & \\ \hline
+  3. & & \\ \hline
+  4. & & \\ \hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{6mm}
+{\uifont\bfseries\fontsize{8.5}{10}\selectfont\color{LluviaOsc}LEADS \& FIELD NOTES FOR THE NIGHT}\par\vspace{3pt}
+\foreach \n in {1,...,11}{\noindent{\color{Regla}\rule{\linewidth}{0.4pt}}\par\vspace{6.5mm}}
+
+\contraportada{PLAYERS' BOOKLET // SPOILER-FREE}{%
+  {\displayfont\fontsize{16}{18}\selectfont\color{CobreOsc}CHASM ZERO}\par\vspace{3mm}
+  {\fontsize{9.2}{13}\selectfont
+  This booklet holds only what the \textbf{DCU Caving Club} crew know when the night opens on Friday 19 November 2088: the four rules of the street, the complete \textbf{Thermal Signature} system in two pages, and all four pregenerated sheets.\par\vspace{3mm}
+  Keep your \textbf{Confidential Secret} to yourself until the night drags it into the open.}
+}
+\end{document}

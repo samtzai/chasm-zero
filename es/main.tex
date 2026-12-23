@@ -1,0 +1,53 @@
+% ============================================================================
+% Sima Cero — Libro del Director (Edición en español, A5)
+% Compilar: env -u TEXINPUTS /workspace/texlive/current/bin/x86_64-linux/xelatex main.tex
+% ============================================================================
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[spanish]{../common/chasm}
+\graphicspath{{../images/}}
+\hypersetup{
+  pdftitle={Sima Cero — Libro del Director},
+  pdfauthor={samtzai},
+  pdfsubject={Juego de rol · Contrabando vertical en el Dublín de 2088}
+}
+
+\begin{document}
+\frontmatter
+\portada
+  {SIMA CERO}
+  {Contrabando vertical, sigilo térmico y memoria secuestrada en el Dublín de 2088.}
+  {LIBRO DEL DIRECTOR}
+  {SISTEMA FIRMA TÉRMICA (2D6) · 3 SESIONES · 3–4 JUGADORES}
+  {EDICIÓN EN ESPAÑOL}
+
+\input{chapters/00_creditos}
+
+\mainmatter
+\parte{Parte I}{El Dublín de 2088}{Cercamiento cognitivo, geografía real del Northside\\y las tres fuerzas que se disputan la noche.\\Sin spoilers: lectura libre antes de jugar.}
+\input{chapters/01_dublin2088}
+\input{chapters/02_geografia}
+\input{chapters/03_facciones}
+
+\parte{Parte II}{Sistema Firma Térmica}{Un motor narrativo propio de 2d6 en dos páginas\\construido en torno al calor que dejas atrás\\y el frío que logras conservar.}
+\input{chapters/04_reglas}
+
+\parte{Parte III}{Una Sola Noche}{Solo para el Director de Juego.\\Viernes 19 de noviembre de 2088, 21:45 — sábado 20, 07:30.\\Tres actos, tres finales y una cuerda sobre el mar.}
+\input{chapters/05_verdad}
+\input{chapters/06_acto1}
+\input{chapters/07_acto2}
+\input{chapters/08_acto3}
+\input{chapters/09_finales}
+
+\parte{Parte IV}{Expedientes y Referencia}{Cuatro personajes pregenerados listos para mesa\\y la pantalla rápida del Director.}
+\input{chapters/10_pregenerados}
+\input{chapters/11_referencia}
+
+\contraportada{ARCHIVO DCUCC-2088 // CONTRAPORTADA}{%
+  {\displayfont\fontsize{16}{18}\selectfont\color{CobreOsc}EL AIRE ESTÁ MUERTO. EL FRÍO ES DINERO.}\par\vspace{3mm}
+  {\fontsize{9.2}{13}\selectfont
+  Dublín, viernes 19 de noviembre de 2088. Las plataformas han absorbido la memoria europea bajo llave dentro de \textbf{El Canon}: para pagar una habitación húmeda en el Northside hay que firmar cláusulas de escucha doméstica y alquilar hasta el idioma.\par\vspace{2mm}
+  Vosotros sois el círculo secreto del \textbf{DCU Caving Club}: de día preparáis salidas a las cuevas de caliza de The Burren; de noche movéis archivos desconectados dentro de bidones amarillos forrados de cobre para esquivar a los drones térmicos \emph{Sabueso}.\par\vspace{2mm}
+  A las 21:45, la furgoneta del club regresa sola al Minor Hall con el asiento del conductor vacío, un bidón desconocido en la caja y una nota apresurada de vuestra capitana, Nora Gallagher. Tenéis hasta el amanecer para cruzar el Northside, descender treinta y cinco metros bajo las chimeneas de Poolbeg y decidir quién se queda con la llave de la ciudad.\par\vspace{4mm}}
+  {\monofont\fontsize{6.6}{9}\selectfont\color{LluviaOsc}INCLUYE SISTEMA PROPIO FIRMA TÉRMICA (2D6) · 3 SESIONES · 3–4 JUGADORES + DIRECTOR\\LIBRO COMPLETO + CUADERNO DE JUGADORES SIN SPOILERS + ATREZZO IMPRIMIBLE A4}
+}
+\end{document}
