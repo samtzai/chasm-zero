@@ -33,7 +33,7 @@ A bilingual (English & Spanish) three-session, single-night cyberpunk tabletop R
 
 ## At a Glance / Ficha rápida
 
-- **Players / Mesa:** 3–4 players + 1 GM (3 core PCs — Eneko, Tunde, Ciara — + 1 optional 4th PC, Mateus) · *3–4 jugadores + 1 Director*
+- **Players / Mesa:** 3–4 players + 1 GM (3 core PCs — Amaia, Tunde, Ciara — + 1 optional 4th PC, Mateus) · *3–4 jugadores + 1 Director*
 - **Length / Duración:** 3 sessions × 2.5–3 h · One single night (Friday 19 to Saturday 20 November 2088)
 - **System / Sistema:** *Thermal Signature / Firma Térmica* — 2d6 + Approach (*Rope/Cuerda*, *Wire/Cable*, *Street/Calle*), Specialty (+1d6 keep best 2), shared 6-segment Thermal Clock, shared Cold pool, and Doolin-4 Overclock
 - **Factions / Facciones:** The Canon (*El Canon*), The Casino Lodge (*La Logia del Casino*), and The Pookas / Comhar (*Los Pookas / Comhar*)
